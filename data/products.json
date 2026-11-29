@@ -1,0 +1,333 @@
+{
+  "_note": "SAMPLE PRODUCTS. To use a real photo put the file in assets/img/products/ and set photoUrl, e.g. \"assets/img/products/strap-01.jpg\". If photoUrl is null the category placeholder is used.",
+  "categories": [
+    {
+      "id": "WATCH",
+      "label": "Watches",
+      "group": "watches",
+      "image": "assets/img/placeholders/watch.svg",
+      "alt": "watch"
+    },
+    {
+      "id": "STRAP",
+      "label": "Watch Straps",
+      "group": "straps",
+      "image": "assets/img/placeholders/strap.svg",
+      "alt": "watch strap"
+    },
+    {
+      "id": "PHONE",
+      "label": "Phones",
+      "group": "tech",
+      "image": "assets/img/placeholders/phone.svg",
+      "alt": "phone"
+    },
+    {
+      "id": "PHONE_CASE",
+      "label": "Phone Cases",
+      "group": "tech",
+      "image": "assets/img/placeholders/phone-case.svg",
+      "alt": "phone case"
+    },
+    {
+      "id": "HEADPHONES",
+      "label": "Headphones",
+      "group": "tech",
+      "image": "assets/img/placeholders/headphones.svg",
+      "alt": "headphones"
+    },
+    {
+      "id": "CHARGING_CABLE",
+      "label": "Charging Cables",
+      "group": "tech",
+      "image": "assets/img/placeholders/cable.svg",
+      "alt": "charging cable"
+    },
+    {
+      "id": "KEYBOARD",
+      "label": "Keyboards",
+      "group": "tech",
+      "image": "assets/img/placeholders/keyboard.svg",
+      "alt": "keyboard"
+    },
+    {
+      "id": "FLASH_DRIVE",
+      "label": "USB Flash Drives",
+      "group": "tech",
+      "image": "assets/img/placeholders/usb.svg",
+      "alt": "USB flash drive"
+    },
+    {
+      "id": "SPEAKER",
+      "label": "Speaker Systems",
+      "group": "tech",
+      "image": "assets/img/placeholders/speaker.svg",
+      "alt": "speaker"
+    },
+    {
+      "id": "OTHER_GADGET",
+      "label": "Other Gadgets",
+      "group": "tech",
+      "image": "assets/img/placeholders/gadget.svg",
+      "alt": "tech gadget"
+    }
+  ],
+  "products": [
+    {
+      "id": "p001",
+      "name": "Classic Quartz Watch, Steel",
+      "category": "WATCH",
+      "description": "38 mm round steel case, white dial and a date window. Reliable quartz movement for every day.",
+      "photoUrl": null,
+      "featured": true
+    },
+    {
+      "id": "p002",
+      "name": "Automatic Dress Watch, Navy Dial",
+      "category": "WATCH",
+      "description": "40 mm self-winding watch with a navy dial and a see-through case back.",
+      "photoUrl": null,
+      "featured": true
+    },
+    {
+      "id": "p003",
+      "name": "Minimalist Leather Watch",
+      "category": "WATCH",
+      "description": "Slim case, clean dial and a soft leather strap. Light enough to forget you are wearing it.",
+      "photoUrl": null,
+      "featured": true
+    },
+    {
+      "id": "p004",
+      "name": "Digital Sports Watch",
+      "category": "WATCH",
+      "description": "Backlight, stopwatch and alarm in a tough resin case with a comfortable strap.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p005",
+      "name": "Ladies' Bracelet Watch",
+      "category": "WATCH",
+      "description": "Small rose-tone case on a fine metal bracelet. Good as a gift.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p006",
+      "name": "Pocket Watch, Antique Style",
+      "category": "WATCH",
+      "description": "Classic open-face pocket watch with a chain. Wind-up movement.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p007",
+      "name": "Leather Strap, Brown, 20 mm",
+      "category": "STRAP",
+      "description": "Genuine leather with a soft lining and stainless steel buckle. Fits 20 mm lug width.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p008",
+      "name": "Leather Strap, Tan, 22 mm",
+      "category": "STRAP",
+      "description": "Padded tan leather strap with contrast stitching. Fits 22 mm lug width.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p009",
+      "name": "Silicone Strap, Black, 22 mm",
+      "category": "STRAP",
+      "description": "Water-friendly and easy to clean. Quick-release spring bars. Fits 22 mm.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p010",
+      "name": "Steel Mesh Strap, 18 mm",
+      "category": "STRAP",
+      "description": "Adjustable mesh bracelet with a magnetic clasp. Fits 18 mm lug width.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p011",
+      "name": "NATO Nylon Strap, 20 mm",
+      "category": "STRAP",
+      "description": "Durable woven nylon that slides under the case. Several colours. Fits 20 mm.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p012",
+      "name": "Entry-Level Smartphone",
+      "category": "PHONE",
+      "description": "Everyday smartphone for calls, messages and the web. Ask us on WhatsApp for current models.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p013",
+      "name": "Mid-Range Smartphone",
+      "category": "PHONE",
+      "description": "Larger screen and a better camera. Ask us on WhatsApp for current models.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p014",
+      "name": "Basic Button Phone",
+      "category": "PHONE",
+      "description": "Simple phone with long battery life and large keys.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p015",
+      "name": "Clear Protective Case",
+      "category": "PHONE_CASE",
+      "description": "Transparent shock-absorbing case. Compatible model: [phone model].",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p016",
+      "name": "Silicone Case, Black",
+      "category": "PHONE_CASE",
+      "description": "Soft-touch silicone case with a microfibre lining. Compatible model: [phone model].",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p017",
+      "name": "Wallet Case with Card Slots",
+      "category": "PHONE_CASE",
+      "description": "Flip cover with space for cards. Compatible model: [phone model].",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p018",
+      "name": "Wired In-Ear Headphones",
+      "category": "HEADPHONES",
+      "description": "In-ear, wired, with an inline microphone and 3.5 mm plug.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p019",
+      "name": "Wireless Earbuds",
+      "category": "HEADPHONES",
+      "description": "In-ear, wireless Bluetooth earbuds with a charging case.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p020",
+      "name": "Over-Ear Headphones",
+      "category": "HEADPHONES",
+      "description": "Over-ear, wired headphones with soft ear cushions.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p021",
+      "name": "USB-A to USB-C Cable, 1 m",
+      "category": "CHARGING_CABLE",
+      "description": "Connector: USB-C. Length: 1 m. Charges and transfers data.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p022",
+      "name": "USB-A to Micro-USB Cable, 1 m",
+      "category": "CHARGING_CABLE",
+      "description": "Connector: micro-USB. Length: 1 m. For older phones and accessories.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p023",
+      "name": "USB-C to USB-C Cable, 2 m",
+      "category": "CHARGING_CABLE",
+      "description": "Connector: USB-C on both ends. Length: 2 m. Long enough to reach the bed.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p024",
+      "name": "Wired Full-Size Keyboard",
+      "category": "KEYBOARD",
+      "description": "Type: wired. Layout: Turkish Q, full size with number pad.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p025",
+      "name": "Wireless Compact Keyboard",
+      "category": "KEYBOARD",
+      "description": "Type: wireless. Layout: Turkish Q, compact. Good for students and small desks.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p026",
+      "name": "USB Flash Drive, 32 GB",
+      "category": "FLASH_DRIVE",
+      "description": "Capacity: 32 GB. Connector: USB-A.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p027",
+      "name": "USB Flash Drive, 64 GB",
+      "category": "FLASH_DRIVE",
+      "description": "Capacity: 64 GB. Connector: USB-A.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p028",
+      "name": "Dual USB Flash Drive, 128 GB",
+      "category": "FLASH_DRIVE",
+      "description": "Capacity: 128 GB. Connectors: USB-A and USB-C. Works with phones and computers.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p029",
+      "name": "Portable Bluetooth Speaker",
+      "category": "SPEAKER",
+      "description": "Type: portable. Small, rechargeable, easy to carry.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p030",
+      "name": "Desktop Speaker Set",
+      "category": "SPEAKER",
+      "description": "Type: desktop. Two speakers for a computer or TV.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p031",
+      "name": "Phone Stand for Desk",
+      "category": "OTHER_GADGET",
+      "description": "Foldable desk stand that holds a phone upright for video calls.",
+      "photoUrl": null,
+      "featured": false
+    },
+    {
+      "id": "p032",
+      "name": "Small Power Bank",
+      "category": "OTHER_GADGET",
+      "description": "Pocket-size portable charger for phones and earbuds.",
+      "photoUrl": null,
+      "featured": false
+    }
+  ]
+}

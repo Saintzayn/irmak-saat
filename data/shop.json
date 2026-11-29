@@ -1,0 +1,14 @@
+{
+  "_note": "PLACEHOLDER VALUES: replace address, phone, whatsappNo, mapQuery before publishing.",
+  "id": "irmak-saat-iletisim",
+  "name": "Irmak Saat & İletişim",
+  "tagline": "Watches, straps and everyday tech, right around the corner.",
+  "address": "[Neighborhood, Street, No], [District / City]",
+  "phone": "0 xxx xxx xx xx",
+  "phoneTel": "+90xxxxxxxxxx",
+  "whatsappNo": "90xxxxxxxxxx",
+  "timezone": "Europe/Istanbul",
+  "mapQuery": "",
+  "latitude": null,
+  "longitude": null
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "p1",
+    "slug": "automatic-watch-servicing",
+    "title": "How Is an Automatic Watch Serviced?",
+    "date": "2026-10-12",
+    "readMinutes": 3,
+    "summary": "What happens inside your watch during a service, why it matters and how to tell when it is due.",
+    "metaDescription": "Learn how an automatic watch is serviced: inspection, cleaning, lubrication, regulation and water-resistance testing, and when it is due.",
+    "url": "guide/automatic-watch-servicing.html",
+    "image": "assets/img/placeholders/article-1.svg"
+  },
+  {
+    "id": "p2",
+    "slug": "water-resistance-test",
+    "title": "What Is a Water-Resistance Test?",
+    "date": "2026-10-19",
+    "readMinutes": 3,
+    "summary": "Water resistant is not waterproof. See what the ratings mean and how a watch is tested.",
+    "metaDescription": "What does a watch water-resistance test involve, what do 3 ATM, 5 ATM and 10 ATM mean, and when should you test your watch again?",
+    "url": "guide/water-resistance-test.html",
+    "image": "assets/img/placeholders/article-2.svg"
+  },
+  {
+    "id": "p3",
+    "slug": "choosing-a-watch-strap",
+    "title": "How Should a Strap Be Chosen?",
+    "date": "2026-10-26",
+    "readMinutes": 3,
+    "summary": "Lug width, material and fit: the three things to check before you buy a new strap.",
+    "metaDescription": "How to choose a watch strap: measure lug width, compare leather, silicone, steel and nylon, and check the length for your wrist.",
+    "url": "guide/choosing-a-watch-strap.html",
+    "image": "assets/img/placeholders/article-3.svg"
+  },
+  {
+    "id": "p4",
+    "slug": "watch-battery-replacement",
+    "title": "When Should a Watch Battery Be Replaced?",
+    "date": "2026-11-02",
+    "readMinutes": 2,
+    "summary": "Typical battery life, the warning signs and why you should not wait until the watch stops.",
+    "metaDescription": "When to replace a quartz watch battery: typical lifespan, warning signs and why a dead battery should not be left in the watch.",
+    "url": "guide/watch-battery-replacement.html",
+    "image": "assets/img/placeholders/article-4.svg"
+  },
+  {
+    "id": "p5",
+    "slug": "mechanical-vs-quartz",
+    "title": "Difference Between Mechanical and Quartz Watches",
+    "date": "2026-11-09",
+    "readMinutes": 3,
+    "summary": "Two ways of keeping time: how they work, how accurate they are and which one suits you.",
+    "metaDescription": "Mechanical or quartz watch? Compare how they work, accuracy, upkeep and price to choose the right type for you.",
+    "url": "guide/mechanical-vs-quartz.html",
+    "image": "assets/img/placeholders/article-5.svg"
+  }
+]

@@ -1,0 +1,10 @@
+[
+  {
+    "id": "ann-sample-holiday",
+    "_note": "SAMPLE ENTRY. Change the dates (YYYY-MM-DD) and message. closesShop=true also turns the live status to Closed.",
+    "message": "We are closed for 3 days during the holiday.",
+    "startDate": "2027-05-14",
+    "endDate": "2027-05-18",
+    "closesShop": true
+  }
+]
