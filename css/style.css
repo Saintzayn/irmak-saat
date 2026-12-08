@@ -314,6 +314,12 @@ p { margin: 0 0 1em; }
 .alert { padding: .7rem 1rem; border-radius: 10px; font-weight: 600; margin-bottom: 1rem; }
 .alert--error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
 .alert--ok { background: #dcfce7; color: #166534; border: 1px solid #bbf7d0; }
+.status-toggle {
+  border: 0; font: inherit; font-weight: 700; cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.status-toggle:hover { transform: translateY(-2px); filter: brightness(1.06); box-shadow: 0 6px 16px rgba(0, 0, 0, .18); }
+.status-toggle:active { transform: scale(.98); }
 .admin-section { margin-top: 1.4rem; }
 .admin-product-list { display: grid; gap: .9rem; margin-top: .9rem; }
 .admin-product-item {

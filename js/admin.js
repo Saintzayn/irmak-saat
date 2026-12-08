@@ -400,6 +400,24 @@
     document.getElementById("save-btn").addEventListener("click", saveAll);
     document.getElementById("save-btn-top").addEventListener("click", saveAll);
 
+    var pillBtn = document.getElementById("quick-toggle-pill");
+    if (pillBtn) {
+      pillBtn.addEventListener("click", function () {
+        var isCurrentlyOpen = pillBtn.classList.contains("status--open");
+        var nextMode = isCurrentlyOpen ? "closed" : "open";
+        document.getElementById("quick-mode").value = nextMode;
+        var curOv = loadOverrides();
+        curOv.quickMode = nextMode;
+        curOv.quickMessage = document.getElementById("quick-msg").value.trim();
+        localStorage.setItem(OVERRIDE_KEY, JSON.stringify(curOv));
+        saveMsg.textContent = isCurrentlyOpen
+          ? "Mağaza KAPALI durumuna alındı! Sayfa yenileniyor..."
+          : "Mağaza AÇIK durumuna alındı! Sayfa yenileniyor...";
+        saveMsg.hidden = false;
+        window.setTimeout(function () { window.location.reload(); }, 450);
+      });
+    }
+
     document.getElementById("reset-btn").addEventListener("click", function () {
       localStorage.removeItem(OVERRIDE_KEY);
       saveMsg.textContent = "Varsayılan ayarlara dönüldü! Sayfa yenileniyor...";

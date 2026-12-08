@@ -79,7 +79,10 @@
   <section id="admin-panel" hidden>
     <div class="status-bar" style="border-radius:14px;border:1px solid var(--line);margin-bottom:1.2rem;padding:0 1rem">
       <div class="container" style="padding:.8rem 0">
-        <div class="status" data-status aria-live="polite"><span class="status__dot" aria-hidden="true"></span><span class="status__text">Opening hours: see below</span></div>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.7rem">
+          <button type="button" id="quick-toggle-pill" class="status status-toggle" data-status aria-live="polite" title="Dokunarak Aç / Kapat"><span class="status__dot" aria-hidden="true"></span><span class="status__text">Opening hours: see below</span></button>
+          <span class="meta" style="font-size:.85rem">👆 Dokunarak anında Açık / Kapalı yapabilirsiniz</span>
+        </div>
         <div class="btn-row">
           <button type="button" id="save-btn-top" class="btn btn--gold btn--small">Save &amp; Apply</button>
           <a class="btn btn--outline btn--small" href="index.html">Ana Sayfayı Gör</a>
@@ -242,6 +245,6 @@
     </section>
   </div>
 </footer>
-<script src="js/shop.js" defer></script><script src="js/main.js?v=8" defer></script><script src="js/admin.js?v=5" defer></script>
+<script src="js/shop.js" defer></script><script src="js/main.js?v=8" defer></script><script src="js/admin.js?v=6" defer></script>
 </body>
 </html>
