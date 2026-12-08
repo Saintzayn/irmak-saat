@@ -297,6 +297,40 @@
     });
   });
 
+  var changePassForm = document.getElementById("change-pass-form");
+  var passMsg = document.getElementById("pass-msg");
+  if (changePassForm) {
+    changePassForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var acc = getAdminAccount();
+      var cur = document.getElementById("cur-pass").value;
+      var np1 = document.getElementById("new-pass").value;
+      var np2 = document.getElementById("new-pass2").value;
+
+      function showPassMsg(text, ok) {
+        passMsg.textContent = text;
+        passMsg.className = "alert " + (ok ? "alert--ok" : "alert--error");
+        passMsg.hidden = false;
+      }
+
+      if (!acc || cur !== acc.pass) {
+        showPassMsg("Mevcut şifre yanlış!", false);
+        return;
+      }
+      if (np1.length < 4) {
+        showPassMsg("Yeni şifre en az 4 karakter olmalıdır.", false);
+        return;
+      }
+      if (np1 !== np2) {
+        showPassMsg("Yeni şifreler eşleşmiyor.", false);
+        return;
+      }
+      localStorage.setItem(ACCOUNT_KEY, JSON.stringify({ user: acc.user, pass: np1 }));
+      changePassForm.reset();
+      showPassMsg("Şifreniz başarıyla güncellendi!", true);
+    });
+  }
+
   Promise.all([window.Irmak.ready, window.Irmak.fetchJson("products.json")]).then(function (res) {
     var ov = loadOverrides();
     var prodData = res[1];

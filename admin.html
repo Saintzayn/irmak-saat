@@ -185,6 +185,37 @@
         <button type="button" id="dl-ann" class="btn btn--outline btn--small">announcements.json İndir</button>
       </div>
     </div>
+
+    <!-- Change Admin Password -->
+    <div class="panel admin-section" style="max-width:520px">
+      <h2>Şifre Değiştir</h2>
+      <p class="meta">Şifrenizi güncellemek için önce mevcut şifrenizi doğru girin (İngilizce karakter önerilir).</p>
+      <div id="pass-msg" class="alert" hidden></div>
+      <form id="change-pass-form">
+        <div class="field">
+          <label for="cur-pass">Mevcut Şifre</label>
+          <div class="pass-wrap">
+            <input id="cur-pass" type="password" autocomplete="current-password" required>
+            <button type="button" class="pass-toggle" data-toggle-pass="cur-pass">Göster</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="new-pass">Yeni Şifre</label>
+          <div class="pass-wrap">
+            <input id="new-pass" type="password" autocomplete="new-password" required minlength="4">
+            <button type="button" class="pass-toggle" data-toggle-pass="new-pass">Göster</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="new-pass2">Yeni Şifre (Tekrar)</label>
+          <div class="pass-wrap">
+            <input id="new-pass2" type="password" autocomplete="new-password" required minlength="4">
+            <button type="button" class="pass-toggle" data-toggle-pass="new-pass2">Göster</button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--navy">Şifreyi Güncelle</button>
+      </form>
+    </div>
   </section>
 </div>
 
@@ -211,6 +242,6 @@
     </section>
   </div>
 </footer>
-<script src="js/shop.js" defer></script><script src="js/main.js?v=8" defer></script><script src="js/admin.js?v=4" defer></script>
+<script src="js/shop.js" defer></script><script src="js/main.js?v=8" defer></script><script src="js/admin.js?v=5" defer></script>
 </body>
 </html>
