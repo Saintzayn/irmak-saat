@@ -41,7 +41,7 @@
     "summary": "Typical battery life, the warning signs and why you should not wait until the watch stops.",
     "metaDescription": "When to replace a quartz watch battery: typical lifespan, warning signs and why a dead battery should not be left in the watch.",
     "url": "guide/watch-battery-replacement.html",
-    "image": "assets/img/placeholders/article-4.svg"
+    "image": "assets/img/guide/battery-replacement.jpg"
   },
   {
     "id": "p5",
@@ -52,6 +52,6 @@
     "summary": "Two ways of keeping time: how they work, how accurate they are and which one suits you.",
     "metaDescription": "Mechanical or quartz watch? Compare how they work, accuracy, upkeep and price to choose the right type for you.",
     "url": "guide/mechanical-vs-quartz.html",
-    "image": "assets/img/placeholders/article-5.svg"
+    "image": "assets/img/guide/mechanical-vs-quartz.jpg"
   }
 ]

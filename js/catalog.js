@@ -91,6 +91,7 @@
     countEl.textContent = list.length === 0 ? "" : "Showing " + Math.min(state.shown, list.length) + " of " + list.length + " products";
     document.getElementById("empty").hidden = list.length !== 0;
     moreBtn.hidden = state.shown >= list.length;
+    if (window.Irmak && window.Irmak.applyLang) { window.Irmak.applyLang(); }
   }
 
   moreBtn.addEventListener("click", function () {

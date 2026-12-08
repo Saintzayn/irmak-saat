@@ -65,5 +65,6 @@
       if (teasers) { sorted.slice(0, 2).forEach(function (p) { teasers.appendChild(guideCard(p, base)); }); }
       if (guideList) { sorted.forEach(function (p) { guideList.appendChild(guideCard(p, base)); }); }
     }
+    if (window.Irmak && window.Irmak.applyLang) { window.Irmak.applyLang(); }
   }).catch(function (e) { console.warn(e); });
 })();

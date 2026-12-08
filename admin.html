@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en" data-base="">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Panel | Irmak Saat &amp; İletişim</title>
+<meta name="description" content="Shopkeeper admin panel for Irmak Saat &amp; İletişim: manage open/closed status, holiday announcements, shop details, working hours and products.">
+<meta name="theme-color" content="#0f2540">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html"><img src="assets/logo.svg" alt="" width="36" height="36"><span>Irmak Saat <small>&amp; İletişim</small></span></a>
+    <div class="lang-switch" role="group" aria-label="Language"><button type="button" class="lang-switch__btn" data-lang="tr">TR</button><button type="button" class="lang-switch__btn" data-lang="en">EN</button></div>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main"><a href="catalog.html">Catalog</a><a href="guide.html">Guide</a><a href="contact.html">Contact</a><a href="admin.html" aria-current="page">Admin</a></nav>
+  </div>
+</header>
+<main id="main">
+
+<div class="container">
+  <div class="page-title">
+    <h1>Admin Panel</h1>
+    <p>Dükkân durumu, tatil/duyuru bandı, çalışma saatleri, iletişim bilgileri, ürünler ve fotoğrafları buradan yönetebilirsiniz.</p>
+  </div>
+
+  <!-- One-time single admin setup (only shown if no admin exists yet) -->
+  <section id="admin-setup" class="panel admin-login" aria-labelledby="setup-title" hidden>
+    <h2 id="setup-title">Tek Yönetici Hesabı Oluştur</h2>
+    <p class="meta">Siteye yalnızca <strong>1 adet</strong> yönetici kaydedilebilir. Bu hesap oluşturulduktan sonra yeni kayıt alımı tamamen kapanır.</p>
+    <div id="setup-error" class="alert alert--error" hidden></div>
+    <form id="setup-form">
+      <div class="field">
+        <label for="setup-user">Yönetici Kullanıcı Adı</label>
+        <input id="setup-user" type="text" autocomplete="username" required minlength="3">
+      </div>
+      <div class="field">
+        <label for="setup-pass">Şifre</label>
+        <div class="pass-wrap">
+          <input id="setup-pass" type="password" autocomplete="new-password" required minlength="4">
+          <button type="button" class="pass-toggle" data-toggle-pass="setup-pass">Göster</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="setup-pass2">Şifre (Tekrar)</label>
+        <div class="pass-wrap">
+          <input id="setup-pass2" type="password" autocomplete="new-password" required minlength="4">
+          <button type="button" class="pass-toggle" data-toggle-pass="setup-pass2">Göster</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn--gold" style="width:100%">Yöneticiyi Kaydet ve Giriş Yap</button>
+    </form>
+  </section>
+
+  <!-- Login form -->
+  <section id="admin-login" class="panel admin-login" aria-labelledby="login-title" hidden>
+    <h2 id="login-title">Admin Login</h2>
+    <div id="login-error" class="alert alert--error" hidden></div>
+    <form id="login-form">
+      <div class="field">
+        <label for="adm-user">Username</label>
+        <input id="adm-user" type="text" autocomplete="username" required>
+      </div>
+      <div class="field">
+        <label for="adm-pass">Password</label>
+        <div class="pass-wrap">
+          <input id="adm-pass" type="password" autocomplete="current-password" required>
+          <button type="button" class="pass-toggle" data-toggle-pass="adm-pass">Göster</button>
+        </div>
+      </div>
+      <button type="submit" class="btn btn--navy" style="width:100%">Log in</button>
+    </form>
+  </section>
+
+  <!-- Authenticated dashboard -->
+  <section id="admin-panel" hidden>
+    <div class="status-bar" style="border-radius:14px;border:1px solid var(--line);margin-bottom:1.2rem;padding:0 1rem">
+      <div class="container" style="padding:.8rem 0">
+        <div class="status" data-status aria-live="polite"><span class="status__dot" aria-hidden="true"></span><span class="status__text">Opening hours: see below</span></div>
+        <div class="btn-row">
+          <button type="button" id="save-btn-top" class="btn btn--gold btn--small">Save &amp; Apply</button>
+          <a class="btn btn--outline btn--small" href="index.html">Ana Sayfayı Gör</a>
+          <button type="button" id="logout-btn" class="btn btn--navy btn--small">Log out</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="save-msg" class="alert alert--ok" hidden></div>
+
+    <div class="admin-grid">
+      <!-- Quick Open/Closed + Announcement -->
+      <div class="panel">
+        <h2>Quick Status Control</h2>
+        <div class="field">
+          <label for="quick-mode">Mağaza Durumu / Shop Mode</label>
+          <select id="quick-mode">
+            <option value="auto">Otomatik (Çalışma saatlerine göre)</option>
+            <option value="closed">Şu An Kapalı Yap (Tatil / Mola)</option>
+            <option value="open">Şu An Açık Yap (Özel Mesai)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="quick-msg">Kapalıysa Duyuru Mesajı</label>
+          <input id="quick-msg" type="text" placeholder="Örn: Kısa bir mola verdik, birazdan açığız.">
+        </div>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:1.2rem 0">
+
+        <h2>Announcement &amp; Holiday Banner</h2>
+        <label class="check-row"><input type="checkbox" id="ann-enabled"> Duyuru bandını etkinleştir</label>
+        <div class="field">
+          <label for="ann-msg">Duyuru Metni</label>
+          <textarea id="ann-msg" rows="2" placeholder="Örn: Bayram nedeniyle 3 gün kapalıyız."></textarea>
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="ann-start">Başlangıç Tarihi</label>
+            <input id="ann-start" type="date">
+          </div>
+          <div class="field">
+            <label for="ann-end">Bitiş Tarihi</label>
+            <input id="ann-end" type="date">
+          </div>
+        </div>
+        <label class="check-row"><input type="checkbox" id="ann-closes"> Bu tarihlerde dükkânı "Kapalı" göster</label>
+      </div>
+
+      <!-- Weekly Working Hours + Shop Info -->
+      <div class="panel">
+        <h2>Weekly Working Hours</h2>
+        <div id="hours-editor"></div>
+
+        <hr style="border:0;border-top:1px solid var(--line);margin:1.2rem 0">
+
+        <h2>Mağaza &amp; İletişim Bilgileri</h2>
+        <div class="field">
+          <label for="shop-name">Mağaza Adı</label>
+          <input id="shop-name" type="text">
+        </div>
+        <div class="field">
+          <label for="shop-address">Adres</label>
+          <input id="shop-address" type="text">
+        </div>
+        <div class="two-col">
+          <div class="field">
+            <label for="shop-phone">Telefon (Görünen)</label>
+            <input id="shop-phone" type="text">
+          </div>
+          <div class="field">
+            <label for="shop-wa">WhatsApp No (905...)</label>
+            <input id="shop-wa" type="text">
+          </div>
+        </div>
+        <div class="field">
+          <label for="shop-map">Harita Arama / Konum</label>
+          <input id="shop-map" type="text">
+        </div>
+      </div>
+    </div>
+
+    <!-- Products & Images Editor -->
+    <div class="panel admin-section">
+      <div class="section__head">
+        <h2>Ürünler, Eşyalar ve Fotoğraflar</h2>
+        <div class="btn-row">
+          <select id="prod-filter-cat" style="padding:.4rem .7rem;border-radius:999px;border:1.5px solid var(--navy);font:inherit;font-weight:600">
+            <option value="ALL">Tüm Kategoriler</option>
+          </select>
+          <button type="button" id="add-prod-btn" class="btn btn--navy btn--small">+ Yeni Ürün / Eşya Ekle</button>
+        </div>
+      </div>
+      <p class="meta">Her ürünün adını, açıklamasını, kategorisini, ana sayfada görünüp görünmeyeceğini ve fotoğrafını (dosya yükleyerek veya yol yazarak) değiştirebilirsiniz.</p>
+
+      <div id="product-editor-list" class="admin-product-list"></div>
+
+      <div class="btn-row" style="margin-top:1.2rem">
+        <button type="button" id="save-btn" class="btn btn--gold">Save &amp; Apply</button>
+        <button type="button" id="reset-btn" class="btn btn--outline btn--small">Reset to Default</button>
+        <button type="button" id="dl-products" class="btn btn--outline btn--small">products.json İndir</button>
+        <button type="button" id="dl-shop" class="btn btn--outline btn--small">shop.json İndir</button>
+        <button type="button" id="dl-hours" class="btn btn--outline btn--small">working-hours.json İndir</button>
+        <button type="button" id="dl-ann" class="btn btn--outline btn--small">announcements.json İndir</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <section aria-labelledby="f-shop">
+      <h2 id="f-shop">Irmak Saat &amp; İletişim</h2>
+      <p>Watches, straps and a small range of tech accessories.</p>
+      <p class="copy">Prices and stock change often, so please ask us on WhatsApp.</p>
+    </section>
+    <section aria-labelledby="f-contact">
+      <h2 id="f-contact">Address and phone</h2>
+      <ul>
+        <li data-shop="address">[Neighborhood, Street, No], [District / City]</li>
+        <li><a data-tel href="tel:+90xxxxxxxxxx" data-shop="phone">0 xxx xxx xx xx</a></li>
+        <li><a href="hours.html">Working hours and directions</a></li>
+        <li><a href="admin.html">Admin Panel</a></li>
+      </ul>
+    </section>
+    <section aria-labelledby="f-hours">
+      <h2 id="f-hours">Working hours</h2>
+      <ul data-hours-summary><li>Mon–Sat: 09:00 – 19:00</li><li>Sun: Closed</li></ul>
+    </section>
+  </div>
+</footer>
+<script src="js/shop.js" defer></script><script src="js/main.js?v=8" defer></script><script src="js/admin.js?v=4" defer></script>
+</body>
+</html>
