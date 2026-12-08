@@ -37,7 +37,7 @@
   var needsProducts = !!(featured || strip);
   Promise.all([
     window.Irmak.ready,
-    needsProducts ? window.Irmak.fetchJson("products.json") : Promise.resolve(null),
+    needsProducts ? window.Irmak.loadProducts() : Promise.resolve(null),
     (teasers || guideList) ? window.Irmak.fetchJson("posts.json") : Promise.resolve(null)
   ]).then(function (r) {
     var shop = r[0], prod = r[1], posts = r[2];

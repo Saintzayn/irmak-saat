@@ -13,50 +13,39 @@
   var DEMO_NOW = new URLSearchParams(window.location.search).get("now");
   var Model = window.IrmakModel;
 
-  function getOverrides() {
-    try {
-      return JSON.parse(localStorage.getItem("irmak_admin_overrides") || "{}");
-    } catch (e) {
-      return {};
-    }
-  }
-
+  /* Plain JSON from data/ (the defaults and the fallback when Firebase is unreachable). */
   function fetchJson(file) {
     return fetch(BASE + "data/" + file, { cache: "no-store" }).then(function (r) {
       if (!r.ok) { throw new Error(file + ": HTTP " + r.status); }
       return r.json();
-    }).then(function (data) {
-      var ov = getOverrides();
-      if (file === "shop.json" && ov.shop) {
-        return Object.assign({}, data, ov.shop);
-      }
-      if (file === "products.json" && Array.isArray(ov.products)) {
-        return { categories: data.categories, products: ov.products };
-      }
-      return data;
     });
   }
 
+  var Cloud = window.IrmakCloud || { getDoc: function () { return Promise.resolve(null); }, getPhoto: function () { return Promise.resolve(null); } };
+
   /* Shared object other page scripts use. */
-  var Irmak = window.Irmak = { base: BASE, fetchJson: fetchJson, getOverrides: getOverrides };
+  var Irmak = window.Irmak = { base: BASE, fetchJson: fetchJson, cloud: Cloud };
+
+  /* Start both requests at once; the cloud copy (edited by the shop owner) wins when it exists. */
+  var cloudConfig = Cloud.getDoc("site/config");
+  var cloudProducts = Cloud.getDoc("site/products");
 
   Irmak.ready = Promise.all([
-    fetchJson("shop.json"), fetchJson("working-hours.json"), fetchJson("announcements.json")
+    fetchJson("shop.json"), fetchJson("working-hours.json"), fetchJson("announcements.json"), cloudConfig
   ]).then(function (d) {
-    var hoursData = d[1];
-    var annData = d[2];
-    var quickMode = "auto";
-    var quickMsg = "";
-    try {
-      var raw = localStorage.getItem("irmak_admin_overrides");
-      if (raw) {
-        var ov = JSON.parse(raw);
-        if (Array.isArray(ov.hours) && ov.hours.length === 7) { hoursData = ov.hours; }
-        if (Array.isArray(ov.announcements)) { annData = ov.announcements; }
-        if (ov.quickMode) { quickMode = ov.quickMode; }
-        if (ov.quickMessage) { quickMsg = ov.quickMessage; }
-      }
-    } catch (e) {}
+    var remote = d[3] || {};
+    var shopData = Object.assign({}, d[0], remote.shop || {});
+    var hoursData = (Array.isArray(remote.hours) && remote.hours.length === 7) ? remote.hours : d[1];
+    var annData = Array.isArray(remote.announcements) ? remote.announcements : d[2];
+    var quickMode = remote.quickMode || "auto";
+    var quickMsg = remote.quickMessage || "";
+
+    // Raw values are what the admin panel edits (before the quick-mode tricks below).
+    Irmak.remote = remote;
+    Irmak.rawShop = shopData;
+    Irmak.rawHours = hoursData;
+    Irmak.rawAnnouncements = annData;
+
     if (quickMode === "closed") {
       annData = [{
         id: "admin-force-closed",
@@ -70,12 +59,18 @@
         return { day: day, opening: "00:00", closing: "23:59" };
       });
     }
-    Irmak.rawShop = d[0];
-    Irmak.rawHours = d[1];
-    Irmak.rawAnnouncements = d[2];
-    Irmak.shop = new Model.Shop(d[0], hoursData, annData);
+    Irmak.shop = new Model.Shop(shopData, hoursData, annData);
     return Irmak.shop;
   });
+
+  /* Categories always come from data/products.json; the product list comes from the cloud when
+     the shop owner has saved one, otherwise from the same JSON file. */
+  Irmak.loadProducts = function () {
+    return Promise.all([fetchJson("products.json"), cloudProducts]).then(function (r) {
+      var items = r[1] && Array.isArray(r[1].items) ? r[1].items : r[0].products;
+      return { categories: r[0].categories, products: items, fromCloud: !!(r[1] && Array.isArray(r[1].items)) };
+    });
+  };
 
   Irmak.whatsappMessage = function (about) {
     return about ? "Hello! I would like to ask about: " + about : "Hello! I found your website and would like some information.";
@@ -89,10 +84,13 @@
     var media = document.createElement("div");
     media.className = "card__media";
     var img = document.createElement("img");
-    img.src = BASE + (product.photoUrl || category.image);
+    img.src = BASE + (product.cloudPhoto ? category.image : (product.photoUrl || category.image));
     img.alt = product.name + " (" + category.alt + ")";
     img.width = 400; img.height = 300; img.loading = "lazy";
     media.appendChild(img);
+    if (product.cloudPhoto && product.id) {
+      Cloud.getPhoto(product.id, product.photoVersion).then(function (data) { if (data) { img.src = data; } });
+    }
 
     var body = document.createElement("div");
     body.className = "card__body";
@@ -250,49 +248,6 @@
     }
     tick();
     window.setInterval(tick, 1000);
-  }
-
-  /* ---------------------------------------------------------- watch page transition */
-  function setupPageTransition() {
-    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { return; }
-    var overlay = document.createElement("div");
-    overlay.className = "page-transition";
-    overlay.setAttribute("aria-hidden", "true");
-    overlay.innerHTML =
-      '<svg class="page-transition__watch" viewBox="0 0 120 120">' +
-      '<circle class="page-transition__ring" cx="60" cy="60" r="54" fill="none" stroke="rgba(212,175,90,.45)" stroke-width="2.5" stroke-dasharray="90 250" stroke-linecap="round"/>' +
-      '<rect x="47" y="6" width="26" height="22" rx="5" fill="none" stroke="#d4af5a" stroke-width="3.5"/>' +
-      '<rect x="47" y="92" width="26" height="22" rx="5" fill="none" stroke="#d4af5a" stroke-width="3.5"/>' +
-      '<circle cx="60" cy="60" r="34" fill="#0f2540" stroke="#d4af5a" stroke-width="4.5"/>' +
-      '<rect x="94" y="55" width="6" height="10" rx="2" fill="#d4af5a"/>' +
-      '<line x1="60" y1="60" x2="60" y2="41" stroke="#d4af5a" stroke-width="3.5" stroke-linecap="round"/>' +
-      '<line class="page-transition__sec" x1="60" y1="60" x2="60" y2="33" stroke="#f3e9cf" stroke-width="2.2" stroke-linecap="round"/>' +
-      '<circle cx="60" cy="60" r="3.5" fill="#d4af5a"/>' +
-      '</svg>' +
-      '<span class="page-transition__label">Irmak Saat &amp; İletişim</span>';
-    document.body.appendChild(overlay);
-
-    window.addEventListener("pageshow", function () {
-      overlay.classList.remove("is-active");
-    });
-
-    document.addEventListener("click", function (e) {
-      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
-      var link = e.target.closest("a[href]");
-      if (!link) { return; }
-      var href = link.getAttribute("href");
-      if (!href || href.charAt(0) === "#" || link.target === "_blank" || link.hasAttribute("download")) { return; }
-      if (/^(tel:|mailto:|javascript:)/i.test(href)) { return; }
-      if (link.origin !== window.location.origin) { return; }
-      if (link.pathname === window.location.pathname && link.search === window.location.search && link.hash) { return; }
-
-      e.preventDefault();
-      overlay.classList.add("is-active");
-      try { fetch(link.href, { cache: "reload" }).catch(function () {}); } catch (err) {}
-      window.setTimeout(function () {
-        window.location.href = link.href;
-      }, 380);
-    });
   }
 
   /* ---------------------------------------------------------- TR / EN language switcher */
@@ -573,7 +528,6 @@
   document.addEventListener("DOMContentLoaded", function () {
     setupMenu();
     setupHeroClock();
-    setupPageTransition();
     setupLanguage();
   });
 

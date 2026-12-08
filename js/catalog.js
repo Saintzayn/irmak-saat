@@ -99,7 +99,7 @@
     render();
   });
 
-  Promise.all([window.Irmak.ready, window.Irmak.fetchJson("products.json")]).then(function (r) {
+  Promise.all([window.Irmak.ready, window.Irmak.loadProducts()]).then(function (r) {
     shop = r[0];
     categories = r[1].categories;
     products = r[1].products;

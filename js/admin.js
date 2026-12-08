@@ -1,13 +1,13 @@
 /*
- * admin.js: shopkeeper admin panel for login, open/closed override,
- * holiday announcements, weekly working hours, shop info and products/images.
+ * admin.js: shopkeeper admin panel.
+ * Sign in with the owner's username + password (Firebase Auth), then edit the open/closed mode,
+ * holiday announcement, weekly hours, shop details and products with photos.
+ * Everything is saved to Firestore, so all visitors see the change right away.
  */
 (function () {
   "use strict";
 
-  var ACCOUNT_KEY = "irmak_admin_account";
-  var SESSION_KEY = "irmak_admin_auth";
-  var OVERRIDE_KEY = "irmak_admin_overrides";
+  var Cloud = window.IrmakCloud;
 
   var DAY_LABELS = [
     { day: 1, name: "Pazartesi / Monday" },
@@ -19,9 +19,6 @@
     { day: 0, name: "Pazar / Sunday" }
   ];
 
-  var setupBox = document.getElementById("admin-setup");
-  var setupForm = document.getElementById("setup-form");
-  var setupError = document.getElementById("setup-error");
   var loginBox = document.getElementById("admin-login");
   var panelBox = document.getElementById("admin-panel");
   var loginForm = document.getElementById("login-form");
@@ -33,39 +30,82 @@
 
   var allCategories = [];
   var allProducts = [];
+  var pendingPhotos = {};   // product id -> resized JPEG data URL, not saved yet
+  var deletedPhotos = [];   // product ids whose uploaded photo should be removed on save
+  var productsDirty = false;
+  var saved = { quickMode: "auto", quickMessage: "", announcements: [], hours: [], shop: {} };
 
-  function getAdminAccount() {
-    try {
-      var raw = localStorage.getItem(ACCOUNT_KEY);
-      if (!raw) { return null; }
-      var acc = JSON.parse(raw);
-      return (acc && acc.user && acc.pass) ? acc : null;
-    } catch (e) { return null; }
-  }
-
-  function loadOverrides() {
-    try { return JSON.parse(localStorage.getItem(OVERRIDE_KEY) || "{}"); }
-    catch (e) { return {}; }
+  /* ---------------------------------------------------------- views / login */
+  function show(view) {
+    loginBox.hidden = view !== "login";
+    panelBox.hidden = view !== "panel";
   }
 
   function showView() {
-    var acc = getAdminAccount();
-    var isAuth = sessionStorage.getItem(SESSION_KEY) === "1" && !!acc;
-    if (!acc) {
-      setupBox.hidden = false;
-      loginBox.hidden = true;
-      panelBox.hidden = true;
-    } else if (!isAuth) {
-      setupBox.hidden = true;
-      loginBox.hidden = false;
-      panelBox.hidden = true;
-    } else {
-      setupBox.hidden = true;
-      loginBox.hidden = true;
-      panelBox.hidden = false;
+    if (!Cloud || !Cloud.enabled) {
+      loginError.textContent = "Bulut bağlantısı ayarlanmamış (js/firebase-config.js).";
+      loginError.hidden = false;
+      show("login");
+      return;
     }
+    if (!Cloud.session()) { show("login"); return; }
+    Cloud.getToken().then(function (token) { show(token ? "panel" : "login"); });
   }
 
+  loginForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var btn = document.getElementById("login-btn");
+    var u = document.getElementById("adm-user").value.trim();
+    var p = document.getElementById("adm-pass").value;
+    btn.disabled = true;
+    loginError.hidden = true;
+    Cloud.signIn(u, p, document.getElementById("adm-remember").checked).then(function () {
+      document.getElementById("adm-pass").value = "";
+      showView();
+    }).catch(function (err) {
+      loginError.textContent = err.message || "Giriş yapılamadı.";
+      loginError.hidden = false;
+    }).then(function () { btn.disabled = false; });
+  });
+
+  document.getElementById("logout-btn").addEventListener("click", function () {
+    Cloud.signOut();
+    showView();
+  });
+
+  document.querySelectorAll("[data-toggle-pass]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var input = document.getElementById(btn.getAttribute("data-toggle-pass"));
+      if (!input) { return; }
+      var showPass = input.type === "password";
+      input.type = showPass ? "text" : "password";
+      btn.textContent = showPass ? "Gizle" : "Göster";
+    });
+  });
+
+  var changePassForm = document.getElementById("change-pass-form");
+  var passMsg = document.getElementById("pass-msg");
+  if (changePassForm) {
+    changePassForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var cur = document.getElementById("cur-pass").value;
+      var np1 = document.getElementById("new-pass").value;
+      var np2 = document.getElementById("new-pass2").value;
+      function say(text, ok) {
+        passMsg.textContent = text;
+        passMsg.className = "alert " + (ok ? "alert--ok" : "alert--error");
+        passMsg.hidden = false;
+      }
+      if (np1.length < 6) { say("Yeni şifre en az 6 karakter olmalıdır.", false); return; }
+      if (np1 !== np2) { say("Yeni şifreler eşleşmiyor.", false); return; }
+      Cloud.changePassword(cur, np1).then(function () {
+        changePassForm.reset();
+        say("Şifreniz başarıyla güncellendi!", true);
+      }).catch(function (err) { say(err.message || "Şifre güncellenemedi.", false); });
+    });
+  }
+
+  /* ---------------------------------------------------------- hours editor */
   function renderHoursEditor(hoursList) {
     var byDay = {};
     hoursList.forEach(function (h) { byDay[h.day] = h; });
@@ -109,6 +149,7 @@
     return list;
   }
 
+  /* ---------------------------------------------------------- announcement / shop forms */
   function readAnnouncementsFromForm() {
     if (!document.getElementById("ann-enabled").checked) { return []; }
     var msg = document.getElementById("ann-msg").value.trim();
@@ -137,25 +178,34 @@
     });
   }
 
-  function resizeImageFile(file, cb) {
+  /* ---------------------------------------------------------- photos */
+  /* Shrinks a photo to about 800 px wide so that it stays well below the 1 MB Firestore document limit. */
+  function resizeImageFile(file, cb, onError) {
     var reader = new FileReader();
     reader.onload = function (ev) {
       var img = new Image();
       img.onload = function () {
-        var maxW = 640;
+        var maxW = 800;
         var scale = img.width > maxW ? (maxW / img.width) : 1;
         var w = Math.round(img.width * scale);
         var h = Math.round(img.height * scale);
         var canvas = document.createElement("canvas");
         canvas.width = w; canvas.height = h;
         canvas.getContext("2d").drawImage(img, 0, 0, w, h);
-        cb(canvas.toDataURL("image/jpeg", 0.82));
+        var quality = 0.8, data = canvas.toDataURL("image/jpeg", quality);
+        while (data.length > 600000 && quality > 0.4) {
+          quality -= 0.1;
+          data = canvas.toDataURL("image/jpeg", quality);
+        }
+        cb(data);
       };
+      img.onerror = function () { if (onError) { onError(); } };
       img.src = ev.target.result;
     };
     reader.readAsDataURL(file);
   }
 
+  /* ---------------------------------------------------------- products editor */
   function categoryOptionsHtml(selectedId) {
     return allCategories.map(function (c) {
       return '<option value="' + c.id + '"' + (c.id === selectedId ? " selected" : "") + '>' + c.label + '</option>';
@@ -170,14 +220,13 @@
 
     allProducts.forEach(function (prod, idx) {
       if (filterCat !== "ALL" && prod.category !== filterCat) { return; }
-      var cat = catById[prod.category] || { image: "assets/img/placeholders/watch.svg" };
-      var imgSrc = prod.photoUrl || cat.image;
+      var placeholder = function () { return window.Irmak.base + (catById[allProducts[idx].category] || { image: "assets/img/placeholders/watch.svg" }).image; };
 
       var item = document.createElement("div");
       item.className = "admin-product-item";
       item.innerHTML =
         '<div>' +
-          '<img class="admin-thumb" src="' + imgSrc + '" alt="">' +
+          '<img class="admin-thumb" alt="">' +
           '<label class="btn btn--outline btn--small" style="width:110px;margin-top:.4rem;font-size:.78rem;padding:.25rem .4rem;min-height:32px">' +
             'Foto Seç<input type="file" accept="image/*" class="p-file" hidden>' +
           '</label>' +
@@ -186,7 +235,7 @@
           '<div class="field" style="margin:0"><label>Ürün Adı</label><input type="text" class="p-name"></div>' +
           '<div class="field" style="margin:0"><label>Kategori</label><select class="p-cat">' + categoryOptionsHtml(prod.category) + '</select></div>' +
           '<div class="field full" style="margin:0"><label>Açıklama</label><input type="text" class="p-desc"></div>' +
-          '<div class="field full" style="margin:0"><label>Fotoğraf Yolu / URL</label><input type="text" class="p-photo" placeholder="assets/img/products/..."></div>' +
+          '<div class="field full" style="margin:0"><label>Fotoğraf Yolu (isteğe bağlı)</label><input type="text" class="p-photo" placeholder="assets/img/products/..."></div>' +
           '<label class="check-row" style="margin:0"><input type="checkbox" class="p-feat"> Ana sayfada öne çıkar</label>' +
         '</div>' +
         '<div><button type="button" class="btn btn--outline btn--small p-del" style="color:#991b1b;border-color:#fca5a5">Sil</button></div>';
@@ -201,32 +250,66 @@
 
       nameIn.value = prod.name || "";
       descIn.value = prod.description || "";
-      photoIn.value = prod.photoUrl || "";
       featChk.checked = !!prod.featured;
 
-      nameIn.addEventListener("input", function () { allProducts[idx].name = nameIn.value; });
-      catSel.addEventListener("change", function () { allProducts[idx].category = catSel.value; });
-      descIn.addEventListener("input", function () { allProducts[idx].description = descIn.value; });
-      featChk.addEventListener("change", function () { allProducts[idx].featured = featChk.checked; });
+      // thumbnail + photo path field
+      if (prod.cloudPhoto) {
+        photoIn.value = "(Yüklenen fotoğraf)";
+        thumb.src = pendingPhotos[prod.id] || placeholder();
+        if (!pendingPhotos[prod.id]) {
+          Cloud.getPhoto(prod.id, prod.photoVersion).then(function (d) { if (d) { thumb.src = d; } });
+        }
+      } else {
+        photoIn.value = prod.photoUrl || "";
+        thumb.src = prod.photoUrl ? window.Irmak.base + prod.photoUrl : placeholder();
+      }
+
+      function touch() { productsDirty = true; }
+      nameIn.addEventListener("input", function () { allProducts[idx].name = nameIn.value; touch(); });
+      catSel.addEventListener("change", function () { allProducts[idx].category = catSel.value; touch(); });
+      descIn.addEventListener("input", function () { allProducts[idx].description = descIn.value; touch(); });
+      featChk.addEventListener("change", function () { allProducts[idx].featured = featChk.checked; touch(); });
       photoIn.addEventListener("input", function () {
-        allProducts[idx].photoUrl = photoIn.value.trim() || null;
-        thumb.src = allProducts[idx].photoUrl || (catById[allProducts[idx].category] || cat).image;
+        var p = allProducts[idx];
+        if (p.cloudPhoto) { deletedPhotos.push(p.id); delete pendingPhotos[p.id]; }
+        p.cloudPhoto = false; p.photoVersion = null;
+        p.photoUrl = photoIn.value.trim() || null;
+        thumb.src = p.photoUrl ? window.Irmak.base + p.photoUrl : placeholder();
+        touch();
       });
       fileIn.addEventListener("change", function () {
         if (!fileIn.files || !fileIn.files[0]) { return; }
         resizeImageFile(fileIn.files[0], function (dataUrl) {
-          allProducts[idx].photoUrl = dataUrl;
-          photoIn.value = "(Yüklenen Fotoğraf)";
+          var p = allProducts[idx];
+          pendingPhotos[p.id] = dataUrl;
+          p.cloudPhoto = true; p.photoVersion = Date.now(); p.photoUrl = null;
+          photoIn.value = "(Yüklenen fotoğraf)";
           thumb.src = dataUrl;
+          touch();
+        }, function () {
+          window.alert("Bu dosya bir fotoğraf olarak okunamadı.");
         });
       });
       item.querySelector(".p-del").addEventListener("click", function () {
+        var p = allProducts[idx];
+        if (p.cloudPhoto) { deletedPhotos.push(p.id); delete pendingPhotos[p.id]; }
         allProducts.splice(idx, 1);
+        touch();
         renderProductsEditor();
       });
 
       prodListEl.appendChild(item);
     });
+  }
+
+  function cleanProduct(p) {
+    return {
+      id: p.id, name: p.name || "", category: p.category, description: p.description || "",
+      featured: !!p.featured,
+      photoUrl: p.cloudPhoto ? null : (p.photoUrl || null),
+      cloudPhoto: !!p.cloudPhoto,
+      photoVersion: p.cloudPhoto ? (p.photoVersion || Date.now()) : null
+    };
   }
 
   function downloadJson(filename, data) {
@@ -238,105 +321,72 @@
     URL.revokeObjectURL(url);
   }
 
-  setupForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    if (getAdminAccount()) {
-      setupError.textContent = "Kayıt kapalıdır: zaten 1 yönetici hesabı mevcut.";
-      setupError.hidden = false;
-      showView();
-      return;
-    }
-    var u = document.getElementById("setup-user").value.trim();
-    var p1 = document.getElementById("setup-pass").value;
-    var p2 = document.getElementById("setup-pass2").value;
-    if (u.length < 3 || p1.length < 4) {
-      setupError.textContent = "Kullanıcı adı en az 3, şifre en az 4 karakter olmalıdır.";
-      setupError.hidden = false;
-      return;
-    }
-    if (p1 !== p2) {
-      setupError.textContent = "Şifreler eşleşmiyor.";
-      setupError.hidden = false;
-      return;
-    }
-    localStorage.setItem(ACCOUNT_KEY, JSON.stringify({ user: u, pass: p1 }));
-    sessionStorage.setItem(SESSION_KEY, "1");
-    setupError.hidden = true;
-    showView();
-  });
-
-  loginForm.addEventListener("submit", function (e) {
-    e.preventDefault();
-    var acc = getAdminAccount();
-    var u = document.getElementById("adm-user").value.trim();
-    var p = document.getElementById("adm-pass").value;
-    if (acc && u === acc.user && p === acc.pass) {
-      sessionStorage.setItem(SESSION_KEY, "1");
-      loginError.hidden = true;
-      showView();
-    } else {
-      loginError.textContent = "Kullanıcı adı veya şifre hatalı.";
-      loginError.hidden = false;
-    }
-  });
-
-  document.getElementById("logout-btn").addEventListener("click", function () {
-    sessionStorage.removeItem(SESSION_KEY);
-    showView();
-  });
-
-  showView();
-
-  document.querySelectorAll("[data-toggle-pass]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var input = document.getElementById(btn.getAttribute("data-toggle-pass"));
-      if (!input) { return; }
-      var show = input.type === "password";
-      input.type = show ? "text" : "password";
-      btn.textContent = show ? "Gizle" : "Göster";
-    });
-  });
-
-  var changePassForm = document.getElementById("change-pass-form");
-  var passMsg = document.getElementById("pass-msg");
-  if (changePassForm) {
-    changePassForm.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var acc = getAdminAccount();
-      var cur = document.getElementById("cur-pass").value;
-      var np1 = document.getElementById("new-pass").value;
-      var np2 = document.getElementById("new-pass2").value;
-
-      function showPassMsg(text, ok) {
-        passMsg.textContent = text;
-        passMsg.className = "alert " + (ok ? "alert--ok" : "alert--error");
-        passMsg.hidden = false;
-      }
-
-      if (!acc || cur !== acc.pass) {
-        showPassMsg("Mevcut şifre yanlış!", false);
-        return;
-      }
-      if (np1.length < 4) {
-        showPassMsg("Yeni şifre en az 4 karakter olmalıdır.", false);
-        return;
-      }
-      if (np1 !== np2) {
-        showPassMsg("Yeni şifreler eşleşmiyor.", false);
-        return;
-      }
-      localStorage.setItem(ACCOUNT_KEY, JSON.stringify({ user: acc.user, pass: np1 }));
-      changePassForm.reset();
-      showPassMsg("Şifreniz başarıyla güncellendi!", true);
+  /* ---------------------------------------------------------- saving */
+  function say(text, ok) {
+    saveMsg.textContent = text;
+    saveMsg.className = "alert " + (ok === false ? "alert--error" : "alert--ok");
+    saveMsg.hidden = false;
+  }
+  function setBusy(busy) {
+    ["save-btn", "save-btn-top", "reset-btn", "quick-toggle-pill"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) { el.disabled = busy; }
     });
   }
+  function reloadSoon(ms) { window.setTimeout(function () { window.location.reload(); }, ms); }
+  function fail(err) {
+    setBusy(false);
+    if (err && err.status === 401) { Cloud.signOut(); showView(); }
+    say((err && err.message) || "Kaydedilemedi.", false);
+  }
 
-  Promise.all([window.Irmak.ready, window.Irmak.fetchJson("products.json")]).then(function (res) {
-    var ov = loadOverrides();
+  function saveConfig(cfg) {
+    cfg.updatedAt = new Date().toISOString();
+    return Cloud.setDoc("site/config", cfg).then(function () { saved = cfg; });
+  }
+
+  function saveAll() {
+    var cfg = {
+      quickMode: document.getElementById("quick-mode").value,
+      quickMessage: document.getElementById("quick-msg").value.trim(),
+      announcements: readAnnouncementsFromForm(),
+      hours: readHoursFromEditor(),
+      shop: readShopFromForm()
+    };
+    setBusy(true);
+    say("Kaydediliyor...", true);
+
+    // 1) uploaded photos, 2) product list, 3) configuration, 4) removed photos
+    var photoIds = Object.keys(pendingPhotos);
+    var chain = Promise.resolve();
+    photoIds.forEach(function (id) {
+      chain = chain.then(function () { return Cloud.setDoc("photos/" + encodeURIComponent(id), { data: pendingPhotos[id] }); });
+    });
+    chain = chain.then(function () {
+      if (!productsDirty) { return null; }
+      return Cloud.setDoc("site/products", { items: allProducts.map(cleanProduct), updatedAt: new Date().toISOString() });
+    }).then(function () {
+      return saveConfig(cfg);
+    }).then(function () {
+      return Promise.all(deletedPhotos.map(function (id) {
+        return Cloud.deleteDoc("photos/" + encodeURIComponent(id)).catch(function () { /* best effort */ });
+      }));
+    });
+    chain.then(function () {
+      say("Tüm değişiklikler kaydedildi ve yayında! Sayfa yenileniyor...", true);
+      reloadSoon(900);
+    }).catch(fail);
+  }
+
+  /* ---------------------------------------------------------- startup */
+  Promise.all([window.Irmak.ready, window.Irmak.loadProducts()]).then(function (res) {
     var prodData = res[1];
+    var remote = window.Irmak.remote || {};
     allCategories = prodData.categories || [];
-    allProducts = (Array.isArray(ov.products) ? ov.products : prodData.products).map(function (p) {
-      return Object.assign({}, p);
+    allProducts = (prodData.products || []).map(function (p, i) {
+      var copy = Object.assign({}, p);
+      if (!copy.id) { copy.id = "p-" + Date.now() + "-" + i; productsDirty = true; }
+      return copy;
     });
 
     allCategories.forEach(function (c) {
@@ -357,13 +407,14 @@
         photoUrl: null,
         featured: false
       });
+      productsDirty = true;
       renderProductsEditor();
     });
 
-    document.getElementById("quick-mode").value = ov.quickMode || "auto";
-    document.getElementById("quick-msg").value = ov.quickMessage || "";
+    document.getElementById("quick-mode").value = remote.quickMode || "auto";
+    document.getElementById("quick-msg").value = remote.quickMessage || "";
 
-    var anns = Array.isArray(ov.announcements) ? ov.announcements : (window.Irmak.rawAnnouncements || []);
+    var anns = window.Irmak.rawAnnouncements || [];
     if (anns.length > 0) {
       document.getElementById("ann-enabled").checked = true;
       document.getElementById("ann-msg").value = anns[0].message || "";
@@ -372,7 +423,7 @@
       document.getElementById("ann-closes").checked = !!anns[0].closesShop;
     }
 
-    var hours = Array.isArray(ov.hours) && ov.hours.length === 7 ? ov.hours : (window.Irmak.rawHours || []);
+    var hours = window.Irmak.rawHours || [];
     renderHoursEditor(hours);
 
     var shop = window.Irmak.rawShop || {};
@@ -382,51 +433,53 @@
     document.getElementById("shop-wa").value = shop.whatsappNo || "";
     document.getElementById("shop-map").value = shop.mapQuery || "";
 
-    function saveAll() {
-      var next = {
-        quickMode: document.getElementById("quick-mode").value,
-        quickMessage: document.getElementById("quick-msg").value.trim(),
-        announcements: readAnnouncementsFromForm(),
-        hours: readHoursFromEditor(),
-        shop: readShopFromForm(),
-        products: allProducts
-      };
-      localStorage.setItem(OVERRIDE_KEY, JSON.stringify(next));
-      saveMsg.textContent = "Tüm ayarlar, ürünler ve fotoğraflar kaydedildi! Sayfa yenileniyor...";
-      saveMsg.hidden = false;
-      window.setTimeout(function () { window.location.reload(); }, 650);
-    }
+    saved = {
+      quickMode: remote.quickMode || "auto",
+      quickMessage: remote.quickMessage || "",
+      announcements: anns,
+      hours: hours,
+      shop: shop
+    };
 
     document.getElementById("save-btn").addEventListener("click", saveAll);
     document.getElementById("save-btn-top").addEventListener("click", saveAll);
 
+    // One tap: open <-> closed. Only the quick mode changes; other unsaved form edits are not sent.
     var pillBtn = document.getElementById("quick-toggle-pill");
     if (pillBtn) {
       pillBtn.addEventListener("click", function () {
         var isCurrentlyOpen = pillBtn.classList.contains("status--open");
         var nextMode = isCurrentlyOpen ? "closed" : "open";
         document.getElementById("quick-mode").value = nextMode;
-        var curOv = loadOverrides();
-        curOv.quickMode = nextMode;
-        curOv.quickMessage = document.getElementById("quick-msg").value.trim();
-        localStorage.setItem(OVERRIDE_KEY, JSON.stringify(curOv));
-        saveMsg.textContent = isCurrentlyOpen
-          ? "Mağaza KAPALI durumuna alındı! Sayfa yenileniyor..."
-          : "Mağaza AÇIK durumuna alındı! Sayfa yenileniyor...";
-        saveMsg.hidden = false;
-        window.setTimeout(function () { window.location.reload(); }, 450);
+        var cfg = Object.assign({}, saved, {
+          quickMode: nextMode,
+          quickMessage: document.getElementById("quick-msg").value.trim()
+        });
+        setBusy(true);
+        say(isCurrentlyOpen ? "Mağaza KAPALI yapılıyor..." : "Mağaza AÇIK yapılıyor...", true);
+        saveConfig(cfg).then(function () {
+          say(isCurrentlyOpen ? "Mağaza KAPALI durumuna alındı! Sayfa yenileniyor..." : "Mağaza AÇIK durumuna alındı! Sayfa yenileniyor...", true);
+          reloadSoon(700);
+        }).catch(fail);
       });
     }
 
+    // Back to the defaults in data/*.json (removes the saved copies; uploaded photos are removed too).
     document.getElementById("reset-btn").addEventListener("click", function () {
-      localStorage.removeItem(OVERRIDE_KEY);
-      saveMsg.textContent = "Varsayılan ayarlara dönüldü! Sayfa yenileniyor...";
-      saveMsg.hidden = false;
-      window.setTimeout(function () { window.location.reload(); }, 650);
+      if (!window.confirm("Buluttaki tüm kayıtlı değişiklikler silinip data/ klasöründeki varsayılan değerlere dönülecek. Emin misiniz?")) { return; }
+      setBusy(true);
+      var ids = allProducts.filter(function (p) { return p.cloudPhoto; }).map(function (p) { return p.id; });
+      Promise.all(ids.map(function (id) { return Cloud.deleteDoc("photos/" + encodeURIComponent(id)).catch(function () {}); }))
+        .then(function () { return Cloud.deleteDoc("site/products"); })
+        .then(function () { return Cloud.deleteDoc("site/config"); })
+        .then(function () {
+          say("Varsayılan ayarlara dönüldü! Sayfa yenileniyor...", true);
+          reloadSoon(800);
+        }).catch(fail);
     });
 
     document.getElementById("dl-products").addEventListener("click", function () {
-      downloadJson("products.json", { categories: allCategories, products: allProducts });
+      downloadJson("products.json", { categories: allCategories, products: allProducts.map(cleanProduct) });
     });
     document.getElementById("dl-shop").addEventListener("click", function () {
       downloadJson("shop.json", readShopFromForm());
@@ -438,4 +491,6 @@
       downloadJson("announcements.json", readAnnouncementsFromForm());
     });
   });
+
+  showView();
 })();

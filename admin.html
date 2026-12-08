@@ -2,12 +2,13 @@
 <html lang="en" data-base="">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Admin Panel | Irmak Saat &amp; İletişim</title>
 <meta name="description" content="Shopkeeper admin panel for Irmak Saat &amp; İletişim: manage open/closed status, holiday announcements, shop details, working hours and products.">
 <meta name="theme-color" content="#0f2540">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=5">
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -27,51 +28,25 @@
     <p>Dükkân durumu, tatil/duyuru bandı, çalışma saatleri, iletişim bilgileri, ürünler ve fotoğrafları buradan yönetebilirsiniz.</p>
   </div>
 
-  <!-- One-time single admin setup (only shown if no admin exists yet) -->
-  <section id="admin-setup" class="panel admin-login" aria-labelledby="setup-title" hidden>
-    <h2 id="setup-title">Tek Yönetici Hesabı Oluştur</h2>
-    <p class="meta">Siteye yalnızca <strong>1 adet</strong> yönetici kaydedilebilir. Bu hesap oluşturulduktan sonra yeni kayıt alımı tamamen kapanır.</p>
-    <div id="setup-error" class="alert alert--error" hidden></div>
-    <form id="setup-form">
-      <div class="field">
-        <label for="setup-user">Yönetici Kullanıcı Adı</label>
-        <input id="setup-user" type="text" autocomplete="username" required minlength="3">
-      </div>
-      <div class="field">
-        <label for="setup-pass">Şifre</label>
-        <div class="pass-wrap">
-          <input id="setup-pass" type="password" autocomplete="new-password" required minlength="4">
-          <button type="button" class="pass-toggle" data-toggle-pass="setup-pass">Göster</button>
-        </div>
-      </div>
-      <div class="field">
-        <label for="setup-pass2">Şifre (Tekrar)</label>
-        <div class="pass-wrap">
-          <input id="setup-pass2" type="password" autocomplete="new-password" required minlength="4">
-          <button type="button" class="pass-toggle" data-toggle-pass="setup-pass2">Göster</button>
-        </div>
-      </div>
-      <button type="submit" class="btn btn--gold" style="width:100%">Yöneticiyi Kaydet ve Giriş Yap</button>
-    </form>
-  </section>
-
   <!-- Login form -->
   <section id="admin-login" class="panel admin-login" aria-labelledby="login-title" hidden>
-    <h2 id="login-title">Admin Login</h2>
+    <h2 id="login-title">Yönetici Girişi</h2>
+    <p class="meta">Dükkân sahibi hesabıyla giriş yapın. Yaptığınız değişiklikler tüm ziyaretçilere görünür.</p>
     <div id="login-error" class="alert alert--error" hidden></div>
     <form id="login-form">
       <div class="field">
-        <label for="adm-user">Username</label>
+        <label for="adm-user">Kullanıcı Adı</label>
         <input id="adm-user" type="text" autocomplete="username" required>
       </div>
       <div class="field">
-        <label for="adm-pass">Password</label>
+        <label for="adm-pass">Şifre</label>
         <div class="pass-wrap">
           <input id="adm-pass" type="password" autocomplete="current-password" required>
           <button type="button" class="pass-toggle" data-toggle-pass="adm-pass">Göster</button>
         </div>
       </div>
-      <button type="submit" class="btn btn--navy" style="width:100%">Log in</button>
+      <label class="check-row"><input type="checkbox" id="adm-remember"> Bu cihazda beni hatırla</label>
+      <button type="submit" class="btn btn--navy" style="width:100%" id="login-btn">Giriş Yap</button>
     </form>
   </section>
 
@@ -181,7 +156,7 @@
 
       <div class="btn-row" style="margin-top:1.2rem">
         <button type="button" id="save-btn" class="btn btn--gold">Save &amp; Apply</button>
-        <button type="button" id="reset-btn" class="btn btn--outline btn--small">Reset to Default</button>
+        <button type="button" id="reset-btn" class="btn btn--outline btn--small">Varsayılana Dön</button>
         <button type="button" id="dl-products" class="btn btn--outline btn--small">products.json İndir</button>
         <button type="button" id="dl-shop" class="btn btn--outline btn--small">shop.json İndir</button>
         <button type="button" id="dl-hours" class="btn btn--outline btn--small">working-hours.json İndir</button>
@@ -192,7 +167,7 @@
     <!-- Change Admin Password -->
     <div class="panel admin-section" style="max-width:520px">
       <h2>Şifre Değiştir</h2>
-      <p class="meta">Şifrenizi güncellemek için önce mevcut şifrenizi doğru girin (İngilizce karakter önerilir).</p>
+      <p class="meta">Şifrenizi güncellemek için önce mevcut şifrenizi doğru girin. Yeni şifre en az 6 karakter olmalıdır.</p>
       <div id="pass-msg" class="alert" hidden></div>
       <form id="change-pass-form">
         <div class="field">
@@ -205,14 +180,14 @@
         <div class="field">
           <label for="new-pass">Yeni Şifre</label>
           <div class="pass-wrap">
-            <input id="new-pass" type="password" autocomplete="new-password" required minlength="4">
+            <input id="new-pass" type="password" autocomplete="new-password" required minlength="6">
             <button type="button" class="pass-toggle" data-toggle-pass="new-pass">Göster</button>
           </div>
         </div>
         <div class="field">
           <label for="new-pass2">Yeni Şifre (Tekrar)</label>
           <div class="pass-wrap">
-            <input id="new-pass2" type="password" autocomplete="new-password" required minlength="4">
+            <input id="new-pass2" type="password" autocomplete="new-password" required minlength="6">
             <button type="button" class="pass-toggle" data-toggle-pass="new-pass2">Göster</button>
           </div>
         </div>
@@ -245,6 +220,6 @@
     </section>
   </div>
 </footer>
-<script src="js/shop.js" defer></script><script src="js/main.js?v=8" defer></script><script src="js/admin.js?v=6" defer></script>
+<script src="js/shop.js" defer></script><script src="js/firebase-config.js" defer></script><script src="js/cloud.js?v=1" defer></script><script src="js/main.js?v=10" defer></script><script src="js/admin.js?v=7" defer></script>
 </body>
 </html>
