@@ -166,7 +166,7 @@
       "name": "Entry-Level Smartphone",
       "category": "PHONE",
       "description": "Everyday smartphone for calls, messages and the web. Ask us on WhatsApp for current models.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p012.svg",
       "featured": false
     },
     {
@@ -174,7 +174,7 @@
       "name": "Mid-Range Smartphone",
       "category": "PHONE",
       "description": "Larger screen and a better camera. Ask us on WhatsApp for current models.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p013.svg",
       "featured": false
     },
     {
@@ -182,7 +182,7 @@
       "name": "Basic Button Phone",
       "category": "PHONE",
       "description": "Simple phone with long battery life and large keys.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p014.svg",
       "featured": false
     },
     {
@@ -190,7 +190,7 @@
       "name": "Clear Protective Case",
       "category": "PHONE_CASE",
       "description": "Transparent shock-absorbing case. Compatible model: [phone model].",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p015.svg",
       "featured": false
     },
     {
@@ -198,7 +198,7 @@
       "name": "Silicone Case, Black",
       "category": "PHONE_CASE",
       "description": "Soft-touch silicone case with a microfibre lining. Compatible model: [phone model].",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p016.svg",
       "featured": false
     },
     {
@@ -206,7 +206,7 @@
       "name": "Wallet Case with Card Slots",
       "category": "PHONE_CASE",
       "description": "Flip cover with space for cards. Compatible model: [phone model].",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p017.svg",
       "featured": false
     },
     {
@@ -214,7 +214,7 @@
       "name": "Wired In-Ear Headphones",
       "category": "HEADPHONES",
       "description": "In-ear, wired, with an inline microphone and 3.5 mm plug.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p018.svg",
       "featured": false
     },
     {
@@ -222,7 +222,7 @@
       "name": "Wireless Earbuds",
       "category": "HEADPHONES",
       "description": "In-ear, wireless Bluetooth earbuds with a charging case.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p019.svg",
       "featured": false
     },
     {
@@ -230,7 +230,7 @@
       "name": "Over-Ear Headphones",
       "category": "HEADPHONES",
       "description": "Over-ear, wired headphones with soft ear cushions.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p020.svg",
       "featured": false
     },
     {
@@ -238,7 +238,7 @@
       "name": "USB-A to USB-C Cable, 1 m",
       "category": "CHARGING_CABLE",
       "description": "Connector: USB-C. Length: 1 m. Charges and transfers data.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p021.svg",
       "featured": false
     },
     {
@@ -246,7 +246,7 @@
       "name": "USB-A to Micro-USB Cable, 1 m",
       "category": "CHARGING_CABLE",
       "description": "Connector: micro-USB. Length: 1 m. For older phones and accessories.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p022.svg",
       "featured": false
     },
     {
@@ -254,7 +254,7 @@
       "name": "USB-C to USB-C Cable, 2 m",
       "category": "CHARGING_CABLE",
       "description": "Connector: USB-C on both ends. Length: 2 m. Long enough to reach the bed.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p023.svg",
       "featured": false
     },
     {
@@ -262,7 +262,7 @@
       "name": "Wired Full-Size Keyboard",
       "category": "KEYBOARD",
       "description": "Type: wired. Layout: Turkish Q, full size with number pad.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p024.svg",
       "featured": false
     },
     {
@@ -270,7 +270,7 @@
       "name": "Wireless Compact Keyboard",
       "category": "KEYBOARD",
       "description": "Type: wireless. Layout: Turkish Q, compact. Good for students and small desks.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p025.svg",
       "featured": false
     },
     {
@@ -278,7 +278,7 @@
       "name": "USB Flash Drive, 32 GB",
       "category": "FLASH_DRIVE",
       "description": "Capacity: 32 GB. Connector: USB-A.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p026.svg",
       "featured": false
     },
     {
@@ -286,7 +286,7 @@
       "name": "USB Flash Drive, 64 GB",
       "category": "FLASH_DRIVE",
       "description": "Capacity: 64 GB. Connector: USB-A.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p027.svg",
       "featured": false
     },
     {
@@ -294,7 +294,7 @@
       "name": "Dual USB Flash Drive, 128 GB",
       "category": "FLASH_DRIVE",
       "description": "Capacity: 128 GB. Connectors: USB-A and USB-C. Works with phones and computers.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p028.svg",
       "featured": false
     },
     {
@@ -302,7 +302,7 @@
       "name": "Portable Bluetooth Speaker",
       "category": "SPEAKER",
       "description": "Type: portable. Small, rechargeable, easy to carry.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p029.svg",
       "featured": false
     },
     {
@@ -310,7 +310,7 @@
       "name": "Desktop Speaker Set",
       "category": "SPEAKER",
       "description": "Type: desktop. Two speakers for a computer or TV.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p030.svg",
       "featured": false
     },
     {
@@ -318,7 +318,7 @@
       "name": "Phone Stand for Desk",
       "category": "OTHER_GADGET",
       "description": "Foldable desk stand that holds a phone upright for video calls.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p031.svg",
       "featured": false
     },
     {
@@ -326,7 +326,7 @@
       "name": "Small Power Bank",
       "category": "OTHER_GADGET",
       "description": "Pocket-size portable charger for phones and earbuds.",
-      "photoUrl": null,
+      "photoUrl": "assets/img/products/tech-p032.svg",
       "featured": false
     }
   ]

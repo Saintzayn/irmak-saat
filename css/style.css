@@ -4,14 +4,15 @@
    Palette: navy + gold. Text/background pairs are chosen for >= 4.5:1 contrast (NFR-07). */
 
 :root {
-  --navy: #0f2540;
-  --navy-2: #1b4272;
+  --navy: #0c1b2e;
+  --navy-2: #1d3f63;
   --gold: #d4af5a;
-  --gold-dark: #8a6a1f;       /* gold for text on light backgrounds (5.0:1 on white) */
-  --cream: #faf7ef;
+  --brass: #b8913c;
+  --gold-dark: #7d5d17;       /* gold for text on light backgrounds (5.0:1 on white) */
+  --cream: #f5efe0;
   --ink: #1c2430;
   --muted: #4a5565;
-  --line: #e2dccb;
+  --line: #dcd0b4;
   --white: #ffffff;
   --open: #17653a;            /* white text 6.9:1 */
   --closed: #4b5563;          /* white text 7.5:1 */
@@ -184,7 +185,8 @@ p { margin: 0 0 1em; }
 .hours-table tr:last-child th, .hours-table tr:last-child td { border-bottom: 0; }
 .hours-table th { font-weight: 600; }
 .hours-table tr.is-today { background: #fbf1d3; font-weight: 700; }
-.map-box { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--white); min-height: 260px; display: grid; place-items: center; text-align: center; color: var(--muted); padding: 1rem; }
+.map-box { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--white); min-height: 260px; display: grid; place-items: center; text-align: center; color: var(--muted); padding: 0; }
+.map-box > img { width: 100%; height: auto; }
 .map-box iframe { width: 100%; height: 320px; border: 0; display: block; }
 .two-col { display: grid; gap: 1.5rem; }
 .panel { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.2rem; box-shadow: var(--shadow); }
@@ -339,3 +341,62 @@ p { margin: 0 0 1em; }
 [hidden] { display: none !important; }
 /* three featured cards fill the row on tablet and desktop */
 @media (min-width: 601px) { .grid--featured { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+
+/* ================= watch / time theme ================= */
+
+/* clock menu */
+.has-clocknav .menu-toggle, .has-clocknav .site-nav { display: none !important; }
+.clocknav { position: relative; }
+.clocknav__btn { display: flex; align-items: center; gap: .5rem; min-height: 48px; padding: .15rem .4rem; background: transparent; border: 0; border-radius: 999px; color: var(--white); font: inherit; font-weight: 600; cursor: pointer; }
+.clocknav__btn svg { width: 40px; height: 40px; flex: none; filter: drop-shadow(0 2px 4px rgba(0, 0, 0, .35)); transition: transform .3s ease; }
+.clocknav__btn:hover svg, .clocknav.is-open .clocknav__btn svg { transform: scale(1.08); }
+.clocknav__mini-hand, .clocknav__hand { transition: transform .52s cubic-bezier(.34, 1.35, .5, 1); }
+.clocknav__panel { position: absolute; right: 0; top: calc(100% + 10px); z-index: 60; padding: 0; }
+.clocknav__panel[hidden] { display: none; }
+.clocknav__face { --dial: min(320px, 86vw); position: relative; width: var(--dial); height: var(--dial); border-radius: 50%; box-shadow: 0 18px 40px rgba(0, 0, 0, .45), 0 0 0 6px rgba(12, 27, 46, .55); animation: dial-in .28s ease-out; }
+@keyframes dial-in { from { opacity: 0; transform: scale(.88) rotate(-12deg); } to { opacity: 1; transform: none; } }
+.clocknav__svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.clocknav__hand { position: absolute; inset: 0; pointer-events: none; }
+.clocknav__hand span { position: absolute; left: calc(50% - 3px); top: 38%; width: 6px; height: 16%; border-radius: 3px; background: linear-gradient(#f3e9cf, var(--gold)); }
+.clocknav__hand span::before { content: ""; position: absolute; left: -4px; top: -9px; border: 7px solid transparent; border-bottom: 11px solid #f3e9cf; border-top: 0; left: -4px; }
+.clocknav__pin { position: absolute; left: calc(50% - 9px); top: calc(50% - 9px); width: 18px; height: 18px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 3px #10263f; }
+.clocknav__links { position: absolute; inset: 0; }
+.clocknav__link { position: absolute; display: inline-flex; align-items: center; justify-content: center; min-width: 72px; min-height: 44px; padding: .2rem .4rem; border-radius: 999px; color: #f3ead3; text-decoration: none; font-weight: 700; font-size: .9rem; letter-spacing: .02em; transition: color .2s ease, background-color .2s ease; }
+.clocknav__link:hover, .clocknav__link:focus-visible, .clocknav__link.is-target { color: var(--navy); background: var(--gold); }
+.clocknav__link[aria-current="page"] { color: var(--gold); box-shadow: inset 0 -3px 0 var(--gold); border-radius: 0; }
+.clocknav__link[aria-current="page"]:hover, .clocknav__link[aria-current="page"].is-target { color: var(--navy); border-radius: 999px; box-shadow: none; }
+.clocknav__link--home { top: 11%; left: 50%; transform: translateX(-50%); }
+.clocknav__link--catalog { right: 11%; top: 50%; transform: translateY(-50%); }
+.clocknav__link--guide { bottom: 11%; left: 50%; transform: translateX(-50%); }
+.clocknav__link--contact { left: 11%; top: 50%; transform: translateY(-50%); }
+
+/* dial rings behind the hero, like the minute track of a watch */
+.hero::before {
+  content: ""; position: absolute; right: -90px; top: 50%; width: 520px; height: 520px; margin-top: -260px; border-radius: 50%; pointer-events: none;
+  background: repeating-conic-gradient(rgba(212, 175, 90, .5) 0 .5deg, transparent .5deg 6deg);
+  -webkit-mask: radial-gradient(circle, transparent 0 226px, #000 227px 250px, transparent 251px);
+          mask: radial-gradient(circle, transparent 0 226px, #000 227px 250px, transparent 251px);
+  opacity: .55;
+}
+.hero .container { position: relative; z-index: 1; }
+
+/* section headings: a small hand-and-pin ornament */
+.section__head h2 { position: relative; padding-bottom: .55rem; }
+.section__head h2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 54px; height: 3px; border-radius: 2px; background: linear-gradient(90deg, var(--brass) 0 44px, transparent 44px 48px, var(--brass) 48px); }
+
+/* footer: a bezel scale along the top edge */
+.site-footer { position: relative; border-top: 3px solid var(--brass); }
+.site-footer::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(90deg, var(--brass) 0 1px, transparent 1px 14px); opacity: .55; }
+
+@media (max-width: 859px) { .hero::before { right: -240px; opacity: .35; } }
+@media (prefers-reduced-motion: reduce) { .clocknav__mini-hand, .clocknav__hand { transition: none; } .clocknav__face { animation: none; } }
+
+@media (max-width: 859px) {
+  .header-inner { flex-wrap: nowrap; gap: .5rem; }
+  .brand { font-size: 1rem; min-width: 0; }
+  .brand small { font-size: .85rem; }
+  .clocknav__btn-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .clocknav { position: static; }
+  .clocknav__panel { position: fixed; left: 50%; right: auto; top: 76px; transform: translateX(-50%); }
+}

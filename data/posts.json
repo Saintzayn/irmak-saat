@@ -8,7 +8,7 @@
     "summary": "What happens inside your watch during a service, why it matters and how to tell when it is due.",
     "metaDescription": "Learn how an automatic watch is serviced: inspection, cleaning, lubrication, regulation and water-resistance testing, and when it is due.",
     "url": "guide/automatic-watch-servicing.html",
-    "image": "assets/img/placeholders/article-1.svg"
+    "image": "assets/img/guide/automatic-servicing.svg"
   },
   {
     "id": "p2",
@@ -19,7 +19,7 @@
     "summary": "Water resistant is not waterproof. See what the ratings mean and how a watch is tested.",
     "metaDescription": "What does a watch water-resistance test involve, what do 3 ATM, 5 ATM and 10 ATM mean, and when should you test your watch again?",
     "url": "guide/water-resistance-test.html",
-    "image": "assets/img/placeholders/article-2.svg"
+    "image": "assets/img/guide/water-resistance.svg"
   },
   {
     "id": "p3",
@@ -30,7 +30,7 @@
     "summary": "Lug width, material and fit: the three things to check before you buy a new strap.",
     "metaDescription": "How to choose a watch strap: measure lug width, compare leather, silicone, steel and nylon, and check the length for your wrist.",
     "url": "guide/choosing-a-watch-strap.html",
-    "image": "assets/img/placeholders/article-3.svg"
+    "image": "assets/img/guide/choosing-strap.svg"
   },
   {
     "id": "p4",
