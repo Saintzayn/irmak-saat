@@ -52,7 +52,7 @@
         });
       }
       if (strip) {
-        prod.categories.filter(function (c) { return c.group === "tech"; }).forEach(function (c) {
+        prod.categories.filter(function (c) { return c.group === "tech" && prod.products.some(function (p) { return p.category === c.id; }); }).forEach(function (c) {
           var li = document.createElement("li");
           var a = document.createElement("a");
           a.className = "chip"; a.href = base + "catalog.html?cat=tech&sub=" + c.id; a.textContent = c.label;

@@ -122,131 +122,19 @@
       "featured": false
     },
     {
-      "id": "p001",
-      "name": "Classic Quartz Watch, Steel",
-      "category": "WATCH",
-      "description": "38 mm round steel case, white dial and a date window. Reliable quartz movement for every day.",
-      "photoUrl": "assets/img/products/watch-steel.jpg",
-      "featured": false
-    },
-    {
-      "id": "p002",
-      "name": "Automatic Dress Watch, Navy Dial",
-      "category": "WATCH",
-      "description": "40 mm self-winding watch with a navy dial and a see-through case back.",
-      "photoUrl": "assets/img/products/watch-navy.jpg",
-      "featured": false
-    },
-    {
-      "id": "p003",
-      "name": "Minimalist Leather Watch",
-      "category": "WATCH",
-      "description": "Slim case, clean dial and a soft leather strap. Light enough to forget you are wearing it.",
-      "photoUrl": "assets/img/products/watch-minimal.jpg",
-      "featured": false
-    },
-    {
-      "id": "p004",
-      "name": "Digital Sports Watch",
-      "category": "WATCH",
-      "description": "Backlight, stopwatch and alarm in a tough resin case with a comfortable strap.",
-      "photoUrl": "assets/img/products/watch-digital.jpg",
-      "featured": false
-    },
-    {
-      "id": "p005",
-      "name": "Ladies' Bracelet Watch",
-      "category": "WATCH",
-      "description": "Small rose-tone case on a fine metal bracelet. Good as a gift.",
-      "photoUrl": "assets/img/products/watch-ladies.jpg",
-      "featured": false
-    },
-    {
-      "id": "p006",
-      "name": "Pocket Watch, Antique Style",
-      "category": "WATCH",
-      "description": "Classic open-face pocket watch with a chain. Wind-up movement.",
-      "photoUrl": "assets/img/products/watch-pocket.jpg",
-      "featured": false
-    },
-    {
-      "id": "p007",
-      "name": "Leather Strap, Brown, 20 mm",
-      "category": "STRAP",
-      "description": "Genuine leather with a soft lining and stainless steel buckle. Fits 20 mm lug width.",
-      "photoUrl": "assets/img/products/strap-brown.jpg",
-      "featured": false
-    },
-    {
-      "id": "p008",
-      "name": "Leather Strap, Tan, 22 mm",
-      "category": "STRAP",
-      "description": "Padded tan leather strap with contrast stitching. Fits 22 mm lug width.",
-      "photoUrl": "assets/img/products/strap-tan.jpg",
-      "featured": false
-    },
-    {
-      "id": "p009",
-      "name": "Silicone Strap, Black, 22 mm",
-      "category": "STRAP",
-      "description": "Water-friendly and easy to clean. Quick-release spring bars. Fits 22 mm.",
-      "photoUrl": "assets/img/products/strap-silicone.jpg",
-      "featured": false
-    },
-    {
-      "id": "p010",
-      "name": "Steel Mesh Strap, 18 mm",
-      "category": "STRAP",
-      "description": "Adjustable mesh bracelet with a magnetic clasp. Fits 18 mm lug width.",
-      "photoUrl": "assets/img/products/strap-mesh.jpg",
-      "featured": false
-    },
-    {
-      "id": "p011",
-      "name": "NATO Nylon Strap, 20 mm",
-      "category": "STRAP",
-      "description": "Durable woven nylon that slides under the case. Several colours. Fits 20 mm.",
-      "photoUrl": "assets/img/products/strap-nato.jpg",
-      "featured": false
-    },
-    {
       "id": "p012",
-      "name": "Entry-Level Smartphone",
+      "name": "Samsung Galaxy A27 5G",
       "category": "PHONE",
-      "description": "Everyday smartphone for calls, messages and the web. Ask us on WhatsApp for current models.",
+      "description": "Samsung 5G smartphone. Stock and price change often, so please ask us on WhatsApp.",
       "photoUrl": "assets/img/products/phone-a27.jpg",
       "featured": false
     },
     {
       "id": "p013",
-      "name": "Mid-Range Smartphone",
+      "name": "Samsung Galaxy A37 5G",
       "category": "PHONE",
-      "description": "Larger screen and a better camera. Ask us on WhatsApp for current models.",
+      "description": "Samsung 5G smartphone. Stock and price change often, so please ask us on WhatsApp.",
       "photoUrl": "assets/img/products/phone-a37.jpg",
-      "featured": false
-    },
-    {
-      "id": "p014",
-      "name": "Basic Button Phone",
-      "category": "PHONE",
-      "description": "Simple phone with long battery life and large keys.",
-      "photoUrl": "assets/img/products/tech-p014.svg",
-      "featured": false
-    },
-    {
-      "id": "p015",
-      "name": "Clear Protective Case",
-      "category": "PHONE_CASE",
-      "description": "Transparent shock-absorbing case. Compatible model: [phone model].",
-      "photoUrl": "assets/img/products/tech-p015.svg",
-      "featured": false
-    },
-    {
-      "id": "p016",
-      "name": "Silicone Case, Black",
-      "category": "PHONE_CASE",
-      "description": "Soft-touch silicone case with a microfibre lining. Compatible model: [phone model].",
-      "photoUrl": "assets/img/products/tech-p016.svg",
       "featured": false
     },
     {
@@ -262,47 +150,7 @@
       "name": "Wired In-Ear Headphones",
       "category": "HEADPHONES",
       "description": "In-ear, wired, with an inline microphone and 3.5 mm plug.",
-      "photoUrl": "assets/img/products/earphone-syrox-k5.jpg",
-      "featured": false
-    },
-    {
-      "id": "p019",
-      "name": "Wireless Earbuds",
-      "category": "HEADPHONES",
-      "description": "In-ear, wireless Bluetooth earbuds with a charging case.",
-      "photoUrl": "assets/img/products/tech-p019.svg",
-      "featured": false
-    },
-    {
-      "id": "p020",
-      "name": "Over-Ear Headphones",
-      "category": "HEADPHONES",
-      "description": "Over-ear, wired headphones with soft ear cushions.",
-      "photoUrl": "assets/img/products/tech-p020.svg",
-      "featured": false
-    },
-    {
-      "id": "p021",
-      "name": "USB-A to USB-C Cable, 1 m",
-      "category": "CHARGING_CABLE",
-      "description": "Connector: USB-C. Length: 1 m. Charges and transfers data.",
-      "photoUrl": "assets/img/products/tech-p021.svg",
-      "featured": false
-    },
-    {
-      "id": "p022",
-      "name": "USB-A to Micro-USB Cable, 1 m",
-      "category": "CHARGING_CABLE",
-      "description": "Connector: micro-USB. Length: 1 m. For older phones and accessories.",
-      "photoUrl": "assets/img/products/tech-p022.svg",
-      "featured": false
-    },
-    {
-      "id": "p023",
-      "name": "USB-C to USB-C Cable, 2 m",
-      "category": "CHARGING_CABLE",
-      "description": "Connector: USB-C on both ends. Length: 2 m. Long enough to reach the bed.",
-      "photoUrl": "assets/img/products/tech-p023.svg",
+      "photoUrl": "assets/img/products/earphone-syrox-k5-official.jpg",
       "featured": false
     },
     {
@@ -310,39 +158,7 @@
       "name": "Wired Full-Size Keyboard",
       "category": "KEYBOARD",
       "description": "Type: wired. Layout: Turkish Q, full size with number pad.",
-      "photoUrl": "assets/img/products/keyboard-torima.jpg",
-      "featured": false
-    },
-    {
-      "id": "p025",
-      "name": "Wireless Compact Keyboard",
-      "category": "KEYBOARD",
-      "description": "Type: wireless. Layout: Turkish Q, compact. Good for students and small desks.",
-      "photoUrl": "assets/img/products/tech-p025.svg",
-      "featured": false
-    },
-    {
-      "id": "p026",
-      "name": "USB Flash Drive, 32 GB",
-      "category": "FLASH_DRIVE",
-      "description": "Capacity: 32 GB. Connector: USB-A.",
-      "photoUrl": "assets/img/products/tech-p026.svg",
-      "featured": false
-    },
-    {
-      "id": "p027",
-      "name": "USB Flash Drive, 64 GB",
-      "category": "FLASH_DRIVE",
-      "description": "Capacity: 64 GB. Connector: USB-A.",
-      "photoUrl": "assets/img/products/tech-p027.svg",
-      "featured": false
-    },
-    {
-      "id": "p028",
-      "name": "Dual USB Flash Drive, 128 GB",
-      "category": "FLASH_DRIVE",
-      "description": "Capacity: 128 GB. Connectors: USB-A and USB-C. Works with phones and computers.",
-      "photoUrl": "assets/img/products/tech-p028.svg",
+      "photoUrl": "assets/img/products/keyboard-torima-official.jpg",
       "featured": false
     },
     {
@@ -354,35 +170,11 @@
       "featured": false
     },
     {
-      "id": "p030",
-      "name": "Desktop Speaker Set",
-      "category": "SPEAKER",
-      "description": "Type: desktop. Two speakers for a computer or TV.",
-      "photoUrl": "assets/img/products/tech-p030.svg",
-      "featured": false
-    },
-    {
-      "id": "p031",
-      "name": "Phone Stand for Desk",
-      "category": "OTHER_GADGET",
-      "description": "Foldable desk stand that holds a phone upright for video calls.",
-      "photoUrl": "assets/img/products/tech-p031.svg",
-      "featured": false
-    },
-    {
-      "id": "p032",
-      "name": "Small Power Bank",
-      "category": "OTHER_GADGET",
-      "description": "Pocket-size portable charger for phones and earbuds.",
-      "photoUrl": "assets/img/products/tech-p032.svg",
-      "featured": false
-    },
-    {
       "id": "p039",
       "name": "Samsung Galaxy A57 5G",
       "category": "PHONE",
       "description": "Samsung 5G smartphone. Stock and price change often, so please ask us on WhatsApp.",
-      "photoUrl": "assets/img/products/phone-a57.jpg",
+      "photoUrl": "assets/img/products/phone-samsung-a57.jpg",
       "featured": false
     },
     {
@@ -430,7 +222,7 @@
       "name": "Syrox K6 Stereo In-Ear Headphones",
       "category": "HEADPHONES",
       "description": "Wired stereo in-ear headphones with a built-in microphone.",
-      "photoUrl": "assets/img/products/earphone-syrox-k6.jpg",
+      "photoUrl": "assets/img/products/earphone-syrox-k6-official.jpg",
       "featured": false
     }
   ]

@@ -9,7 +9,6 @@
   var GROUPS = [
     { id: "all", label: "All" },
     { id: "watches", label: "Watches" },
-    { id: "straps", label: "Straps" },
     { id: "tech", label: "Tech Accessories" }
   ];
 
@@ -75,7 +74,7 @@
       subChips.appendChild(makeChip("All tech", state.sub === null, function () {
         state.sub = null; state.shown = PAGE_SIZE; writeUrl(); render();
       }));
-      categories.filter(function (c) { return c.group === "tech"; }).forEach(function (c) {
+      categories.filter(function (c) { return c.group === "tech" && products.some(function (p) { return p.category === c.id; }); }).forEach(function (c) {
         subChips.appendChild(makeChip(c.label, state.sub === c.id, function () {
           state.sub = c.id; state.shown = PAGE_SIZE; writeUrl(); render();
         }));

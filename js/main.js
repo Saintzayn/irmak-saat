@@ -34,7 +34,14 @@
     fetchJson("shop.json"), fetchJson("working-hours.json"), fetchJson("announcements.json"), cloudConfig
   ]).then(function (d) {
     var remote = d[3] || {};
-    var shopData = Object.assign({}, d[0], remote.shop || {});
+    // Ignore leftover template placeholders saved to the cloud earlier (e.g. "0 xxx xxx xx xx").
+    var cloudShop = {};
+    Object.keys(remote.shop || {}).forEach(function (k) {
+      var v = remote.shop[k];
+      if (typeof v === "string" && /x{3,}|\[Neighborhood/i.test(v)) { return; }
+      cloudShop[k] = v;
+    });
+    var shopData = Object.assign({}, d[0], cloudShop);
     var hoursData = (Array.isArray(remote.hours) && remote.hours.length === 7) ? remote.hours : d[1];
     var annData = Array.isArray(remote.announcements) ? remote.announcements : d[2];
     var quickMode = remote.quickMode || "auto";
@@ -418,6 +425,7 @@
     "Contact details": "İletişim bilgileri",
     "Address:": "Adres:",
     "Phone:": "Telefon:",
+    "Mobile / WhatsApp:": "Cep / WhatsApp:",
     "Open now?": "Şu an açık mı?",
     "See weekly hours and the map": "Haftalık saatleri ve haritayı gör",
     "Our product groups": "Ürün gruplarımız",

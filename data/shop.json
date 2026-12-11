@@ -1,14 +1,15 @@
 {
-  "_note": "PLACEHOLDER VALUES: replace address, phone, whatsappNo, mapQuery before publishing.",
   "id": "irmak-saat-iletisim",
   "name": "Irmak Saat & İletişim",
   "tagline": "Watches, straps and everyday tech, right around the corner.",
-  "address": "[Neighborhood, Street, No], [District / City]",
-  "phone": "0 xxx xxx xx xx",
-  "phoneTel": "+90xxxxxxxxxx",
-  "whatsappNo": "90xxxxxxxxxx",
+  "address": "Ord. Prof. Dr. Ekrem Akurgal Caddesi No:32/D, Bayraklı / İzmir",
+  "phone": "0232 371 7474",
+  "phoneTel": "+902323717474",
+  "whatsappNo": "905347776977",
   "timezone": "Europe/Istanbul",
-  "mapQuery": "",
+  "mapQuery": "Ord. Prof. Dr. Ekrem Akurgal Caddesi No:32/D Bayraklı İzmir",
   "latitude": null,
-  "longitude": null
+  "longitude": null,
+  "phone2": "0534 777 69 77",
+  "phone2Tel": "+905347776977"
 }
