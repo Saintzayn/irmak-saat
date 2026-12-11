@@ -425,6 +425,7 @@
     "Contact details": "İletişim bilgileri",
     "Address:": "Adres:",
     "Phone:": "Telefon:",
+    "Local time · İzmir": "Yerel saat · İzmir",
     "Mobile / WhatsApp:": "Cep / WhatsApp:",
     "Open now?": "Şu an açık mı?",
     "See weekly hours and the map": "Haftalık saatleri ve haritayı gör",
