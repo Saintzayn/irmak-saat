@@ -73,10 +73,6 @@
   };
 
   Irmak.whatsappMessage = function (about) {
-    var isTr = (document.documentElement.lang === "tr" || localStorage.getItem("irmak_lang") === "tr");
-    if (isTr) {
-      return about ? "Merhaba! Şu ürün/konu hakkında bilgi almak istiyorum: " + about : "Merhaba! Web sitenizden ulaşıyorum, bilgi almak istiyorum.";
-    }
     return about ? "Hello! I would like to ask about: " + about : "Hello! I found your website and would like some information.";
   };
 
@@ -319,6 +315,31 @@
     "40 mm self-winding watch with a navy dial and a see-through case back.": "Lacivert kadranlı ve şeffaf arka kapaklı 40 mm otomatik kurmalı saat.",
     "Minimalist Leather Watch": "Minimalist Deri Kordonlu Saat",
     "Slim case, clean dial and a soft leather strap. Light enough to forget you are wearing it.": "İnce kasa, sade kadran ve yumuşak deri kayış. Bileğinizde varlığını hissettirmeyecek kadar hafif.",
+    "Casio G-Shock Full Metal Watch": "Casio G-Shock Tam Metal Saat",
+    "Full-metal G-Shock with Tough Solar charging and Bluetooth. Ask us on WhatsApp for the current model.": "Tough Solar şarj ve Bluetooth özellikli tam metal G-Shock. Güncel model için WhatsApp'tan sorun.",
+    "Casio World Time Digital Watch, Leather Strap": "Casio World Time Dijital Saat, Deri Kordon",
+    "Digital watch with world time, alarm, chronograph and 100 m water resistance.": "Dünya saati, alarm, kronometre ve 100 m su geçirmezlik özellikli dijital saat.",
+    "Quantum Sapphire Chronograph, Green Dial": "Quantum Safir Kronograf, Yeşil Kadran",
+    "Steel chronograph with a green dial, black bezel and 100 m water resistance.": "Yeşil kadranlı, siyah çerçeveli çelik kronograf saat. 100 m su geçirmez.",
+    "Quantum Q-Master Skeleton Watch, Blue Silicone Strap": "Quantum Q-Master İskelet Saat, Mavi Silikon Kordon",
+    "Skeleton dial with a visible movement, rose-gold coloured bezel and a blue silicone strap.": "Mekanizması görünen iskelet kadran, rose gold renkli çerçeve ve mavi silikon kordon.",
+    "Slazenger Chronograph Watch, Blue Bezel": "Slazenger Kronograf Saat, Mavi Çerçeve",
+    "Steel bracelet chronograph with a blue dial, tachymeter bezel, date window and dual time.": "Mavi kadranlı, takimetre çerçeveli çelik kordonlu kronograf. Tarih ve çift saat dilimi.",
+    "Slazenger Chronograph Watch, Silver Dial": "Slazenger Kronograf Saat, Gümüş Kadran",
+    "Steel bracelet chronograph with a silver dial, date window and dual time.": "Gümüş kadranlı, çelik kordonlu kronograf. Tarih ve çift saat dilimi.",
+    "Samsung Galaxy A57 5G": "Samsung Galaxy A57 5G",
+    "Samsung 5G smartphone. Stock and price change often, so please ask us on WhatsApp.": "Samsung 5G akıllı telefon. Stok ve fiyat sık değiştiği için WhatsApp'tan sorun.",
+    "Samsung Galaxy A35 5G": "Samsung Galaxy A35 5G",
+    "Leopard Pattern Phone Case": "Leopar Desenli Telefon Kılıfı",
+    "Metal-look frame with a leopard print back. Ask which models are in stock.": "Metal görünümlü çerçeve ve leopar desenli arka yüzey. Hangi modellerin stokta olduğunu sorun.",
+    "Butterfly Case with MagSafe Ring": "MagSafe Halkalı Kelebek Desenli Kılıf",
+    "Clear case with holographic butterflies and a magnetic charging ring. Ask which models are in stock.": "Hologram kelebek desenli, manyetik şarj halkalı şeffaf kılıf. Hangi modellerin stokta olduğunu sorun.",
+    "Carbon-Look Case with Stand": "Standlı Karbon Desenli Kılıf",
+    "Carbon-look back with a built-in kickstand for watching videos. Ask which models are in stock.": "Videoları rahat izlemek için dahili standlı, karbon görünümlü kılıf. Hangi modellerin stokta olduğunu sorun.",
+    "White Leather-Look Case": "Beyaz Deri Görünümlü Kılıf",
+    "Soft leather-look case with a metal camera frame. Ask which models are in stock.": "Metal kamera çerçeveli, yumuşak deri görünümlü kılıf. Hangi modellerin stokta olduğunu sorun.",
+    "Syrox K6 Stereo In-Ear Headphones": "Syrox K6 Stereo Kulak İçi Kulaklık",
+    "Wired stereo in-ear headphones with a built-in microphone.": "Mikrofonlu kablolu stereo kulak içi kulaklık.",
     "Digital Sports Watch": "Dijital Spor Saat",
     "Backlight, stopwatch and alarm in a tough resin case with a comfortable strap.": "Dayanıklı reçine kasada arka aydınlatma, kronometre, alarm ve rahat kayış.",
     "Ladies' Bracelet Watch": "Kadın Bilezik Saat",
@@ -414,14 +435,6 @@
     "Want information about your watch?": "Saatiniz hakkında bilgi mi almak istiyorsunuz?",
     "Message on WhatsApp": "WhatsApp'tan Yazın",
     "Related Content": "İlgili İçerikler",
-    "Related content": "İlgili içerikler",
-    "See watches in the catalog →": "Katalogda saatleri gör →",
-    "See straps in the catalog →": "Katalogda kayışları gör →",
-    "Water-resistance test guide →": "Su geçirmezlik testi rehberi →",
-    "Automatic watch servicing guide →": "Otomatik saat bakımı rehberi →",
-    "Battery replacement guide →": "Pil değişimi rehberi →",
-    "Choosing a strap guide →": "Kayış seçimi rehberi →",
-    "Mechanical vs quartz guide →": "Mekanik ve quartz rehberi →",
     "Strap Models": "Kayış Modelleri",
     "See in Catalog →": "Katalogda gör →",
     "Water-Resistance Test Guide →": "Su Geçirmezlik Testi Rehberi →",
@@ -451,21 +464,7 @@
         return trimmed.replace(/We[’']re Open Now/, "Şu An Açığız").replace("Closes:", "Kapanış:");
       }
       if (trimmed.indexOf("Closed") === 0) {
-        return trimmed
-          .replace("Closed", "Kapalı")
-          .replace("Opens:", "Açılış:")
-          .replace("Reopens:", "Yeniden Açılış:")
-          .replace(/\btomorrow\b/g, "yarın")
-          .replace(/\bMonday\b/g, "Pazartesi").replace(/\bTuesday\b/g, "Salı")
-          .replace(/\bWednesday\b/g, "Çarşamba").replace(/\bThursday\b/g, "Perşembe")
-          .replace(/\bFriday\b/g, "Cuma").replace(/\bSaturday\b/g, "Cumartesi")
-          .replace(/\bSunday\b/g, "Pazar")
-          .replace(/\bJanuary\b/g, "Ocak").replace(/\bFebruary\b/g, "Şubat")
-          .replace(/\bMarch\b/g, "Mart").replace(/\bApril\b/g, "Nisan")
-          .replace(/\bMay\b/g, "Mayıs").replace(/\bJune\b/g, "Haziran")
-          .replace(/\bJuly\b/g, "Temmuz").replace(/\bAugust\b/g, "Ağustos")
-          .replace(/\bSeptember\b/g, "Eylül").replace(/\bOctober\b/g, "Ekim")
-          .replace(/\bNovember\b/g, "Kasım").replace(/\bDecember\b/g, "Aralık");
+        return trimmed.replace("Closed", "Kapalı").replace("Opens:", "Açılış:").replace("Reopens:", "Yeniden Açılış:");
       }
       var mEn = trimmed.match(/^Showing (\d+) of (\d+) products$/);
       if (mEn) { return mEn[2] + " üründen " + mEn[1] + " tanesi gösteriliyor"; }
@@ -474,21 +473,7 @@
         return trimmed.replace("Şu An Açığız", "We’re Open Now").replace("Kapanış:", "Closes:");
       }
       if (trimmed.indexOf("Kapalı") === 0) {
-        return trimmed
-          .replace("Kapalı", "Closed")
-          .replace("Yeniden Açılış:", "Reopens:")
-          .replace("Açılış:", "Opens:")
-          .replace(/\byarın\b/g, "tomorrow")
-          .replace(/\bPazartesi\b/g, "Monday").replace(/\bSalı\b/g, "Tuesday")
-          .replace(/\bÇarşamba\b/g, "Wednesday").replace(/\bPerşembe\b/g, "Thursday")
-          .replace(/\bCuma\b/g, "Friday").replace(/\bCumartesi\b/g, "Saturday")
-          .replace(/\bPazar\b/g, "Sunday")
-          .replace(/\bOcak\b/g, "January").replace(/\bŞubat\b/g, "February")
-          .replace(/\bMart\b/g, "March").replace(/\bNisan\b/g, "April")
-          .replace(/\bMayıs\b/g, "May").replace(/\bHaziran\b/g, "June")
-          .replace(/\bTemmuz\b/g, "July").replace(/\bAğustos\b/g, "August")
-          .replace(/\bEylül\b/g, "September").replace(/\bEkim\b/g, "October")
-          .replace(/\bKasım\b/g, "November").replace(/\bAralık\b/g, "December");
+        return trimmed.replace("Kapalı", "Closed").replace("Yeniden Açılış:", "Reopens:").replace("Açılış:", "Opens:");
       }
       var mTr = trimmed.match(/^(\d+) üründen (\d+) tanesi gösteriliyor$/);
       if (mTr) { return "Showing " + mTr[2] + " of " + mTr[1] + " products"; }
@@ -552,12 +537,6 @@
       current = b.getAttribute("data-lang");
       localStorage.setItem("irmak_lang", current);
       syncLang();
-      if (Irmak.shop) {
-        document.querySelectorAll("[data-whatsapp]").forEach(function (el) {
-          el.href = Irmak.shop.whatsappUrl(Irmak.whatsappMessage(el.getAttribute("data-about")));
-        });
-      }
-      document.dispatchEvent(new CustomEvent("irmak:langchange", { detail: { lang: current } }));
     });
 
     if (window.MutationObserver) {

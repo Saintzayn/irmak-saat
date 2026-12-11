@@ -74,12 +74,60 @@
   ],
   "products": [
     {
+      "id": "p033",
+      "name": "Casio G-Shock Full Metal Watch",
+      "category": "WATCH",
+      "description": "Full-metal G-Shock with Tough Solar charging and Bluetooth. Ask us on WhatsApp for the current model.",
+      "photoUrl": "assets/img/products/watch-gshock-metal.jpg",
+      "featured": true
+    },
+    {
+      "id": "p034",
+      "name": "Casio World Time Digital Watch, Leather Strap",
+      "category": "WATCH",
+      "description": "Digital watch with world time, alarm, chronograph and 100 m water resistance.",
+      "photoUrl": "assets/img/products/watch-casio-worldtime.jpg",
+      "featured": false
+    },
+    {
+      "id": "p035",
+      "name": "Quantum Sapphire Chronograph, Green Dial",
+      "category": "WATCH",
+      "description": "Steel chronograph with a green dial, black bezel and 100 m water resistance.",
+      "photoUrl": "assets/img/products/watch-quantum-green.jpg",
+      "featured": false
+    },
+    {
+      "id": "p036",
+      "name": "Quantum Q-Master Skeleton Watch, Blue Silicone Strap",
+      "category": "WATCH",
+      "description": "Skeleton dial with a visible movement, rose-gold coloured bezel and a blue silicone strap.",
+      "photoUrl": "assets/img/products/watch-quantum-skeleton.jpg",
+      "featured": true
+    },
+    {
+      "id": "p037",
+      "name": "Slazenger Chronograph Watch, Blue Bezel",
+      "category": "WATCH",
+      "description": "Steel bracelet chronograph with a blue dial, tachymeter bezel, date window and dual time.",
+      "photoUrl": "assets/img/products/watch-slazenger-blue.jpg",
+      "featured": true
+    },
+    {
+      "id": "p038",
+      "name": "Slazenger Chronograph Watch, Silver Dial",
+      "category": "WATCH",
+      "description": "Steel bracelet chronograph with a silver dial, date window and dual time.",
+      "photoUrl": "assets/img/products/watch-slazenger-silver.jpg",
+      "featured": false
+    },
+    {
       "id": "p001",
       "name": "Classic Quartz Watch, Steel",
       "category": "WATCH",
       "description": "38 mm round steel case, white dial and a date window. Reliable quartz movement for every day.",
       "photoUrl": "assets/img/products/watch-steel.jpg",
-      "featured": true
+      "featured": false
     },
     {
       "id": "p002",
@@ -87,7 +135,7 @@
       "category": "WATCH",
       "description": "40 mm self-winding watch with a navy dial and a see-through case back.",
       "photoUrl": "assets/img/products/watch-navy.jpg",
-      "featured": true
+      "featured": false
     },
     {
       "id": "p003",
@@ -95,7 +143,7 @@
       "category": "WATCH",
       "description": "Slim case, clean dial and a soft leather strap. Light enough to forget you are wearing it.",
       "photoUrl": "assets/img/products/watch-minimal.jpg",
-      "featured": true
+      "featured": false
     },
     {
       "id": "p004",
@@ -166,7 +214,7 @@
       "name": "Entry-Level Smartphone",
       "category": "PHONE",
       "description": "Everyday smartphone for calls, messages and the web. Ask us on WhatsApp for current models.",
-      "photoUrl": "assets/img/products/tech-p012.svg",
+      "photoUrl": "assets/img/products/phone-a27.jpg",
       "featured": false
     },
     {
@@ -174,7 +222,7 @@
       "name": "Mid-Range Smartphone",
       "category": "PHONE",
       "description": "Larger screen and a better camera. Ask us on WhatsApp for current models.",
-      "photoUrl": "assets/img/products/tech-p013.svg",
+      "photoUrl": "assets/img/products/phone-a37.jpg",
       "featured": false
     },
     {
@@ -206,7 +254,7 @@
       "name": "Wallet Case with Card Slots",
       "category": "PHONE_CASE",
       "description": "Flip cover with space for cards. Compatible model: [phone model].",
-      "photoUrl": "assets/img/products/tech-p017.svg",
+      "photoUrl": "assets/img/products/case-wallet-grey.jpg",
       "featured": false
     },
     {
@@ -214,7 +262,7 @@
       "name": "Wired In-Ear Headphones",
       "category": "HEADPHONES",
       "description": "In-ear, wired, with an inline microphone and 3.5 mm plug.",
-      "photoUrl": "assets/img/products/tech-p018.svg",
+      "photoUrl": "assets/img/products/earphone-syrox-k5.jpg",
       "featured": false
     },
     {
@@ -262,7 +310,7 @@
       "name": "Wired Full-Size Keyboard",
       "category": "KEYBOARD",
       "description": "Type: wired. Layout: Turkish Q, full size with number pad.",
-      "photoUrl": "assets/img/products/tech-p024.svg",
+      "photoUrl": "assets/img/products/keyboard-torima.jpg",
       "featured": false
     },
     {
@@ -302,7 +350,7 @@
       "name": "Portable Bluetooth Speaker",
       "category": "SPEAKER",
       "description": "Type: portable. Small, rechargeable, easy to carry.",
-      "photoUrl": "assets/img/products/tech-p029.svg",
+      "photoUrl": "assets/img/products/speaker-beige.jpg",
       "featured": false
     },
     {
@@ -327,6 +375,62 @@
       "category": "OTHER_GADGET",
       "description": "Pocket-size portable charger for phones and earbuds.",
       "photoUrl": "assets/img/products/tech-p032.svg",
+      "featured": false
+    },
+    {
+      "id": "p039",
+      "name": "Samsung Galaxy A57 5G",
+      "category": "PHONE",
+      "description": "Samsung 5G smartphone. Stock and price change often, so please ask us on WhatsApp.",
+      "photoUrl": "assets/img/products/phone-a57.jpg",
+      "featured": false
+    },
+    {
+      "id": "p040",
+      "name": "Samsung Galaxy A35 5G",
+      "category": "PHONE",
+      "description": "Samsung 5G smartphone. Stock and price change often, so please ask us on WhatsApp.",
+      "photoUrl": "assets/img/products/phone-a35.jpg",
+      "featured": false
+    },
+    {
+      "id": "p041",
+      "name": "Leopard Pattern Phone Case",
+      "category": "PHONE_CASE",
+      "description": "Metal-look frame with a leopard print back. Ask which models are in stock.",
+      "photoUrl": "assets/img/products/case-leopard.jpg",
+      "featured": false
+    },
+    {
+      "id": "p042",
+      "name": "Butterfly Case with MagSafe Ring",
+      "category": "PHONE_CASE",
+      "description": "Clear case with holographic butterflies and a magnetic charging ring. Ask which models are in stock.",
+      "photoUrl": "assets/img/products/case-butterfly.jpg",
+      "featured": false
+    },
+    {
+      "id": "p043",
+      "name": "Carbon-Look Case with Stand",
+      "category": "PHONE_CASE",
+      "description": "Carbon-look back with a built-in kickstand for watching videos. Ask which models are in stock.",
+      "photoUrl": "assets/img/products/case-red-stand.jpg",
+      "featured": false
+    },
+    {
+      "id": "p044",
+      "name": "White Leather-Look Case",
+      "category": "PHONE_CASE",
+      "description": "Soft leather-look case with a metal camera frame. Ask which models are in stock.",
+      "photoUrl": "assets/img/products/case-white-leather.jpg",
+      "featured": false
+    },
+    {
+      "id": "p045",
+      "name": "Syrox K6 Stereo In-Ear Headphones",
+      "category": "HEADPHONES",
+      "description": "Wired stereo in-ear headphones with a built-in microphone.",
+      "photoUrl": "assets/img/products/earphone-syrox-k6.jpg",
       "featured": false
     }
   ]
