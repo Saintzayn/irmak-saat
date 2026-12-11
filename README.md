@@ -25,9 +25,9 @@ Push to GitHub and turn on **GitHub Pages** (Settings → Pages → branch `main
 * Catalog with filters, tech sub-filters and Show More (`js/catalog.js`)
 * Live open / closed status and announcement banner (`js/shop.js`, `js/main.js`)
 * TR / EN language switch (text table in `js/main.js`; new texts need a Turkish entry in `TR_MAP`)
-* Live analog watch in the home page hero
+* Interactive hero watch (Automatic 8-beat open-heart / Quartz toggle, date window, Lume mode), 24h working-hours watch bezel (`hours.html`), interactive watch & strap previewer (`choosing-a-watch-strap.html` & Catalog Straps), and article reading-progress bezel (`js/horology.js`)
 * Guide articles in `guide/`, listed from `data/posts.json`
-* Admin demo panel at `/admin.html` (not linked from the menu, `noindex`). **It only stores its changes in the browser of the person who edits (localStorage), so visitors do not see them.** To change what visitors see, edit the JSON files in `data/`.
+* Shop owner admin panel at `/admin.html` (not linked from the menu, `noindex`, synced with Firebase — see below)
 
 ## Updating content
 * **Working hours:** `data/working-hours.json` (`day` 0 = Sunday … 6 = Saturday; `null` = day off).

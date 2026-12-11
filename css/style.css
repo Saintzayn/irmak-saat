@@ -400,3 +400,174 @@ p { margin: 0 0 1em; }
   .clocknav { position: static; }
   .clocknav__panel { position: fixed; left: 50%; right: auto; top: 76px; transform: translateX(-50%); }
 }
+
+/* ================= horology enhancements (horology.js) ================= */
+
+/* 1. Interactive Hero Watch (Open-Heart Automatic/Quartz + Lume) */
+.hero-watch-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: .65rem;
+}
+.hero-watch-svg { max-width: 320px; width: 100%; height: auto; }
+@media (min-width: 1025px) { .hero-watch-svg { max-width: 390px; } }
+.hw-crown { cursor: pointer; transition: transform .18s ease; transform-origin: 351px 210px; }
+.hw-crown:hover { filter: brightness(1.12); }
+.hw-openheart { transition: opacity .3s ease; }
+.hw-openheart.is-hidden { opacity: 0; pointer-events: none; }
+.hw-controls {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem;
+  background: rgba(12, 27, 46, .68);
+  border: 1px solid rgba(212, 175, 90, .4);
+  border-radius: 999px;
+  padding: .28rem;
+  backdrop-filter: blur(6px);
+}
+.hw-pill {
+  background: transparent;
+  color: #f3e9cf;
+  border: 0;
+  border-radius: 999px;
+  padding: .34rem .78rem;
+  font: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 36px;
+  transition: background-color .2s ease, color .2s ease;
+}
+.hw-pill:hover { background: rgba(255, 255, 255, .12); color: #ffffff; }
+.hw-pill.is-active { background: var(--gold); color: var(--navy); }
+.hw-pill--lume.is-active { background: #14b8a6; color: #042f2e; }
+
+/* Super-LumiNova night glow state */
+.hero-watch-stage.is-lume .hw-index,
+.hero-watch-stage.is-lume .hw-hand-lume {
+  stroke: #5eead4;
+  filter: url(#hwLumeGlow);
+}
+.hero-watch-stage.is-lume .hw-sec-pip {
+  fill: #5eead4;
+  filter: url(#hwLumeGlow);
+}
+.hero-watch-stage.is-lume .hero-watch-svg {
+  filter: drop-shadow(0 0 22px rgba(94, 234, 212, .25));
+}
+
+/* 2. Working Hours 24h Watch-Bezel Dial (hours.html) */
+.hours-bezel-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.1rem;
+  margin-top: 1.1rem;
+  border-left: 5px solid var(--gold);
+  background: linear-gradient(135deg, #ffffff 0%, #faf6ec 100%);
+}
+@media (min-width: 601px) {
+  .hours-bezel-card { flex-direction: row; align-items: center; gap: 1.6rem; }
+}
+.bezel-dial-wrap { flex: none; }
+.bezel-dial-svg { display: block; filter: drop-shadow(0 6px 14px rgba(12, 27, 46, .16)); }
+.bezel-kicker {
+  display: inline-block;
+  color: var(--gold-dark);
+  font-size: .8rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-bottom: .25rem;
+}
+.bezel-dial-info h2 { margin-bottom: .35rem; font-size: 1.35rem; }
+.bezel-legend { display: flex; flex-wrap: wrap; gap: 1rem; font-size: .88rem; font-weight: 600; color: var(--ink); }
+.bezel-legend span { display: inline-flex; align-items: center; gap: .4rem; }
+.bezel-swatch { display: inline-block; width: 12px; height: 12px; border-radius: 50%; }
+.bezel-swatch--open { background: var(--gold); border: 1px solid var(--gold-dark); }
+.bezel-swatch--now { background: #17653a; border: 2px solid var(--navy); }
+
+/* 3. Interactive Watch & Strap Matcher */
+.catalog-strap-host { margin: 0 0 1.2rem; }
+.strap-studio {
+  margin: 1.4rem 0;
+  border-top: 4px solid var(--gold);
+  background: linear-gradient(180deg, #ffffff 0%, #fbf8f0 100%);
+}
+.strap-studio__head { margin-bottom: 1rem; }
+.strap-studio__head h2 { margin-bottom: .3rem; font-size: 1.35rem; }
+.strap-studio__grid { display: grid; gap: 1.25rem; align-items: center; }
+@media (min-width: 720px) {
+  .strap-studio__grid { grid-template-columns: 220px 1fr; }
+}
+.strap-studio__preview {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 50%, #f5efe0 0%, #ebe2cc 100%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: .75rem;
+}
+.strap-studio__controls { display: flex; flex-direction: column; gap: .85rem; }
+.studio-group { display: flex; flex-direction: column; gap: .38rem; }
+.studio-label { font-size: .84rem; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .04em; }
+.studio-pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+.studio-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .38rem;
+  min-height: 38px;
+  padding: .3rem .75rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--line);
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: .88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color .18s ease, background-color .18s ease, color .18s ease;
+}
+.studio-pill:hover { border-color: var(--navy); }
+.studio-pill.is-active { background: var(--navy); color: var(--white); border-color: var(--navy); }
+.studio-dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.strap-studio__footer { margin-top: .25rem; }
+
+/* 4. Chronograph Reading-Progress Bezel & Back-to-Top Crown (guide articles) */
+.chrono-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(12, 27, 46, .2);
+  z-index: 80;
+  pointer-events: none;
+}
+.chrono-progress__fill {
+  height: 100%;
+  width: 0;
+  background: linear-gradient(90deg, var(--brass), var(--gold), #f3e9cf);
+  transition: width .08s linear;
+}
+.crown-top-btn {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 60;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  background: var(--navy);
+  color: var(--gold);
+  font-size: 1.2rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(12, 27, 46, .3);
+  transition: transform .2s ease, background-color .2s ease, color .2s ease;
+}
+.crown-top-btn:hover { background: var(--gold); color: var(--navy); transform: translateY(-2px); }
+
