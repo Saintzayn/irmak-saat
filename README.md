@@ -18,16 +18,16 @@ Push to GitHub and turn on **GitHub Pages** (Settings → Pages → branch `main
 |---|---|
 | Address, phone, WhatsApp number (`90` + number, digits only), `phoneTel` (`+90…`) | `data/shop.json` |
 | Map: put an address or place name into `mapQuery`, or `latitude`/`longitude` | `data/shop.json` |
-| Site address in `sitemap.xml`, `robots.txt` and the JSON-LD blocks (`https://YOUR-SITE-URL`) | those files; JSON-LD in the HTML pages |
+| Site address in `sitemap.xml`, `robots.txt` and the JSON-LD blocks (`https://saintzayn.github.io/irmak-saat`) | those files; JSON-LD in the HTML pages |
 | Shop story and real shop photo | `contact.html` |
 
 ## Features
 * Catalog with filters, tech sub-filters and Show More (`js/catalog.js`)
 * Live open / closed status and announcement banner (`js/shop.js`, `js/main.js`)
 * TR / EN language switch (text table in `js/main.js`; new texts need a Turkish entry in `TR_MAP`)
-* Interactive hero watch (Automatic 8-beat open-heart / Quartz toggle, date window, Lume mode), 24h working-hours watch bezel (`hours.html`), interactive watch & strap previewer (`choosing-a-watch-strap.html` & Catalog Straps), and article reading-progress bezel (`js/horology.js`)
+* Live analog watch in the home page hero
 * Guide articles in `guide/`, listed from `data/posts.json`
-* Shop owner admin panel at `/admin.html` (not linked from the menu, `noindex`, synced with Firebase — see below)
+* Admin demo panel at `/admin.html` (not linked from the menu, `noindex`). **It only stores its changes in the browser of the person who edits (localStorage), so visitors do not see them.** To change what visitors see, edit the JSON files in `data/`.
 
 ## Updating content
 * **Working hours:** `data/working-hours.json` (`day` 0 = Sunday … 6 = Saturday; `null` = day off).

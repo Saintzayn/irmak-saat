@@ -69,10 +69,12 @@
     if (!enabled) { return Promise.resolve(null); }
     var t = withTimeout(timeoutMs || 3500);
     return fetch(docUrl(path) + "?key=" + encodeURIComponent(cfg.apiKey), { cache: "no-store", signal: t.signal })
-      .then(function (r) { t.done(); return r.ok ? r.json() : null; })
+      .then(function (r) { t.done(); getDoc.status[path] = r.status; return r.ok ? r.json() : null; })
       .then(function (j) { return j && j.fields ? decodeFields(j.fields) : null; })
       .catch(function () { t.done(); return null; });
   }
+
+  getDoc.status = {};
 
   var photoCache = {};
   function getPhoto(id, version) {

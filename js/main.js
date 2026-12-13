@@ -15,7 +15,7 @@
 
   /* Plain JSON from data/ (the defaults and the fallback when Firebase is unreachable). */
   function fetchJson(file) {
-    return fetch(BASE + "data/" + file, { cache: "no-store" }).then(function (r) {
+    return fetch(BASE + "data/" + file, { cache: "no-cache" }).then(function (r) {
       if (!r.ok) { throw new Error(file + ": HTTP " + r.status); }
       return r.json();
     });
@@ -27,8 +27,31 @@
   var Irmak = window.Irmak = { base: BASE, fetchJson: fetchJson, cloud: Cloud };
 
   /* Start both requests at once; the cloud copy (edited by the shop owner) wins when it exists. */
-  var cloudConfig = Cloud.getDoc("site/config");
-  var cloudProducts = Cloud.getDoc("site/products");
+  /* Pages used to wait for Firebase on every click. Now the last copy is kept in localStorage and
+     used straight away; the fresh copy is fetched in the background and the page reloads once
+     if the shop owner has changed something since. First-ever visit still waits for the network. */
+  function cloudCached(path) {
+    var key = "irmak_cloud_" + path, cached = null;
+    try { var raw = localStorage.getItem(key); if (raw) { cached = JSON.parse(raw); } } catch (e) { cached = null; }
+    var net = Cloud.getDoc(path).then(function (fresh) {
+      var status = Cloud.getDoc.status && Cloud.getDoc.status[path];
+      try {
+        if (fresh) { localStorage.setItem(key, JSON.stringify(fresh)); }
+        else if (status === 404) { localStorage.removeItem(key); }
+      } catch (e) { /* storage unavailable */ }
+      var changed = cached ? (fresh ? JSON.stringify(fresh) !== JSON.stringify(cached) : status === 404) : false;
+      if (changed) {
+        try {
+          var last = Number(sessionStorage.getItem("irmak_reload_at") || 0);
+          if (Date.now() - last > 15000) { sessionStorage.setItem("irmak_reload_at", String(Date.now())); window.location.reload(); }
+        } catch (e) { /* ignore */ }
+      }
+      return fresh;
+    });
+    return (cached && !/admin\.html$/.test(window.location.pathname)) ? Promise.resolve(cached) : net;
+  }
+  var cloudConfig = cloudCached("site/config");
+  var cloudProducts = cloudCached("site/products");
 
   Irmak.ready = Promise.all([
     fetchJson("shop.json"), fetchJson("working-hours.json"), fetchJson("announcements.json"), cloudConfig
@@ -259,6 +282,102 @@
 
   /* ---------------------------------------------------------- TR / EN language switcher */
   var TR_MAP = {
+    "Skip to content": "İçeriğe geç",
+    "Weekly working hours": "Haftalık çalışma saatleri",
+    "Related content": "İlgili içerikler",
+    "See watches in the catalog →": "Katalogda saatleri gör →",
+    "Water-resistance test guide →": "Su geçirmezlik testi rehberi →",
+    "Mechanical vs quartz →": "Mekanik ve quartz →",
+    "Automatic watch servicing →": "Otomatik saat bakımı →",
+    "Battery replacement guide →": "Pil değişimi rehberi →",
+    "Automatic Watch Serviced": "Otomatik Saatin Bakımı Nasıl Yapılır",
+    "How Should a Strap Be Chosen": "Saat Kayışı Nasıl Seçilmelidir",
+    "When Should a Watch Battery Be Replaced": "Saat Pili Ne Zaman Değiştirilmelidir",
+    "What Is a Water-Resistance Test": "Su Geçirmezlik Testi Nedir",
+    "An automatic watch winds itself from the movement of your wrist. A small rotor swings as you move and winds the mainspring, which powers a few hundred tiny parts. Like any engine, it needs clean oil and a regular check-up.": "Otomatik saat, bileğinizin hareketiyle kendi kendine kurulur. Siz hareket ettikçe küçük bir rotor sallanır ve birkaç yüz küçük parçayı çalıştıran ana yayı kurar. Her motor gibi temiz yağa ve düzenli kontrole ihtiyaç duyar.",
+    "Why servicing matters": "Bakım neden önemlidir",
+    "The oils inside the movement slowly thicken and dry out, and tiny particles of metal can collect. Worn oil means more friction, and more friction means the watch loses accuracy and wears its own parts faster. Makers suggest different intervals, often somewhere between three and ten years, so check the guidance for your brand and model.": "Mekanizmanın içindeki yağlar zamanla koyulaşır ve kurur, küçük metal parçacıkları birikebilir. Yıpranmış yağ daha fazla sürtünme demektir; sürtünme arttıkça saat hassasiyetini kaybeder ve kendi parçalarını daha hızlı aşındırır. Üreticiler farklı aralıklar önerir, çoğunlukla üç ile on yıl arasındadır; bu yüzden markanızın ve modelinizin önerisine bakın.",
+    "What happens during a service": "Bakım sırasında neler yapılır",
+    "Check-in and timing test.": "Teslim alma ve hassasiyet testi.",
+    "The watch is inspected and its accuracy is measured before anything is touched.": "Saate dokunmadan önce incelenir ve hassasiyeti ölçülür.",
+    "Disassembly.": "Sökme.",
+    "The case is opened and the movement is taken apart.": "Kasa açılır ve mekanizma parçalarına ayrılır.",
+    "Cleaning.": "Temizlik.",
+    "The parts are cleaned and dried.": "Parçalar temizlenir ve kurutulur.",
+    "Inspection.": "Kontrol.",
+    "Each part is examined and worn parts are replaced.": "Her parça incelenir, aşınmış parçalar değiştirilir.",
+    "Reassembly and oiling.": "Yeniden montaj ve yağlama.",
+    "The movement is rebuilt and lubricated at the right points.": "Mekanizma yeniden kurulur ve doğru noktalardan yağlanır.",
+    "Regulation.": "Ayar.",
+    "The timekeeping is adjusted in different positions.": "Zaman ayarı farklı pozisyonlarda yapılır.",
+    "Case care and sealing.": "Kasa bakımı ve sızdırmazlık.",
+    "Gaskets are renewed where needed and the water resistance is tested.": "Gerekli yerlerde contalar yenilenir ve su geçirmezlik test edilir.",
+    "Signs your watch may need a service": "Saatinizin bakıma ihtiyacı olabileceğini gösteren işaretler",
+    "It gains or loses much more time than it used to.": "Eskisine göre çok daha fazla ileri veya geri gidiyor.",
+    "It stops even though you wear it every day.": "Her gün takmanıza rağmen duruyor.",
+    "The power reserve is shorter than before.": "Güç rezervi eskisinden daha kısa.",
+    "You hear grinding or rattling, or see moisture under the crystal.": "Sürtünme veya tıkırdama sesi duyuyorsunuz ya da camın altında nem görüyorsunuz.",
+    "Looking after it between services": "Bakımlar arasında saatinize nasıl bakmalı",
+    "Wear it regularly or keep it on a watch winder, keep it away from strong magnets such as speakers and phone cases with magnetic clasps, and avoid knocks. If you are unsure about the condition of your watch, bring it to the shop or ask us on WhatsApp.": "Düzenli olarak takın veya saat kurma kutusunda tutun, hoparlör ve mıknatıslı telefon kılıfı gibi güçlü mıknatıslardan uzak tutun, darbelerden kaçının. Saatinizin durumundan emin değilseniz dükkâna getirin veya WhatsApp'tan bize sorun.",
+    "A new strap is the quickest way to change the look and comfort of a watch. Three checks will save you from buying the wrong one.": "Yeni bir kayış, saatin görünümünü ve rahatlığını değiştirmenin en hızlı yoludur. Üç kontrol, yanlış kayış almanızı önler.",
+    "1. Measure the lug width": "1. Pim aralığını ölçün",
+    "The lugs are the two small arms where the strap attaches. The distance between them, in millimetres, is the strap width you need. Common sizes are 18 mm, 20 mm and 22 mm. Measure between the lugs, not the width of the old strap, and if you are unsure, bring the watch to the shop.": "Kulplar, kayışın takıldığı iki küçük koldur. Aralarındaki mesafe, milimetre cinsinden ihtiyacınız olan kayış genişliğidir. Yaygın ölçüler 18 mm, 20 mm ve 22 mm'dir. Eski kayışın genişliğini değil, kulpların arasını ölçün; emin değilseniz saati dükkâna getirin.",
+    "2. Pick a material": "2. Malzeme seçin",
+    "Leather:": "Deri:",
+    "classic and comfortable, good for dress and everyday watches. It does not like water and wears out over time.": "klasik ve rahattır, şık ve günlük saatlere uygundur. Suyu sevmez ve zamanla yıpranır.",
+    "Silicone:": "Silikon:",
+    "easy to clean and comfortable in the heat. A good choice for sports and swimming.": "temizlemesi kolaydır ve sıcakta rahattır. Spor ve yüzme için iyi bir seçimdir.",
+    "Steel (bracelet or mesh):": "Çelik (metal bilezik veya hasır):",
+    "strong and long-lasting, and it suits both formal and casual watches. It is heavier than other options.": "dayanıklı ve uzun ömürlüdür, hem şık hem günlük saatlere yakışır. Diğer seçeneklerden daha ağırdır.",
+    "Nylon (NATO style):": "Naylon (NATO tarzı):",
+    "light, cheap and available in many colours. It dries quickly.": "hafif ve ucuzdur, birçok renkte bulunur. Çabuk kurur.",
+    "3. Check the fit": "3. Bilek uyumunu kontrol edin",
+    "Measure your wrist and compare it with the strap’s length range. Most straps have several holes, so aim for the strap to sit on a middle hole. Women and people with small wrists often prefer a slimmer strap, and people with large wrists may need a longer one.": "Bileğinizi ölçün ve kayışın uzunluk aralığıyla karşılaştırın. Çoğu kayışta birkaç delik vardır; kayışın orta deliklerden birine oturmasını hedefleyin. Kadınlar ve ince bilekliler çoğunlukla daha ince bir kayışı tercih eder, kalın bilekliler ise daha uzun bir kayışa ihtiyaç duyabilir.",
+    "Small details": "Küçük ayrıntılar",
+    "Quick-release spring bars let you change a strap without tools. Match the buckle colour to your case, and think about when you will wear the watch: office, sports, or every day. If you are buying as a gift, a neutral brown or black leather strap is a safe choice.": "Çabuk çıkarılabilir yaylı pimler, kayışı alet kullanmadan değiştirmenizi sağlar. Tokanın rengini kasayla uyumlu seçin ve saati ne zaman takacağınızı düşünün: ofis, spor veya her gün. Hediye alıyorsanız sade kahverengi veya siyah bir deri kayış güvenli bir seçimdir.",
+    "There are two main ways to power a watch. Both tell the time well, but they feel different on the wrist and need different care.": "Bir saati çalıştırmanın iki temel yolu vardır. İkisi de saati iyi gösterir, ancak bilekte farklı hissettirir ve farklı bakım ister.",
+    "How a mechanical watch works": "Mekanik saat nasıl çalışır",
+    "A mechanical watch is driven by a coiled spring called the mainspring. A wheel train and an escapement release the energy in tiny, regular steps, and a balance wheel keeps the beat. You wind it by hand, or, in an automatic watch, by the movement of your wrist. The second hand glides in a smooth sweep.": "Mekanik saat, ana yay denilen sarmal bir yayla çalışır. Dişli takımı ve eşapman enerjiyi küçük, düzenli adımlarla serbest bırakır, denge çarkı ritmi tutar. Elle kurarsınız; otomatik saatte ise bileğinizin hareketiyle kurulur. Saniye ibresi akıcı bir şekilde süzülür.",
+    "How a quartz watch works": "Quartz saat nasıl çalışır",
+    "A quartz watch uses a battery and a small quartz crystal. The crystal vibrates 32,768 times a second, and a circuit counts those vibrations to move the hands. The second hand usually ticks once a second.": "Quartz saat bir pil ve küçük bir kuvars kristali kullanır. Kristal saniyede 32.768 kez titreşir, bir devre bu titreşimleri sayarak ibreleri hareket ettirir. Saniye ibresi genellikle saniyede bir kez tık atar.",
+    "Side by side": "Yan yana karşılaştırma",
+    "Accuracy:": "Hassasiyet:",
+    "quartz is usually accurate to within about fifteen seconds a month. A good mechanical watch is more likely to vary by several seconds a day.": "quartz saat genellikle ayda yaklaşık on beş saniye sapar. İyi bir mekanik saat ise günde birkaç saniye sapabilir.",
+    "Upkeep:": "Bakım:",
+    "quartz needs a new battery every few years. Mechanical needs a full service every few years.": "quartz saatin birkaç yılda bir yeni pile ihtiyacı vardır. Mekanik saatin birkaç yılda bir tam bakıma ihtiyacı vardır.",
+    "Price:": "Fiyat:",
+    "quartz watches are generally cheaper. Mechanical watches cost more because of the craft involved.": "quartz saatler genellikle daha uygundur. Mekanik saatler, işçiliğinden dolayı daha pahalıdır.",
+    "Feel:": "His:",
+    "mechanical watches are often thicker and need winding or regular wear, and many people enjoy their craftsmanship.": "mekanik saatler çoğunlukla daha kalındır, kurulmaya veya düzenli takılmaya ihtiyaç duyar; birçok kişi de işçiliklerinden keyif alır.",
+    "Which one is right for you?": "Hangisi size uygun?",
+    "Choose quartz if you want a reliable, low-fuss watch for every day. Choose mechanical if you like the craft behind a watch and are happy to look after it. If you are not sure, come to the shop, try a few on, and ask us on WhatsApp.": "Her gün için güvenilir ve sorunsuz bir saat istiyorsanız quartz seçin. Saatin ardındaki işçiliği seviyorsanız ve bakımıyla ilgilenmekten memnunsanız mekanik seçin. Emin değilseniz dükkâna gelin, birkaçını deneyin ve WhatsApp'tan bize sorun.",
+    "Most everyday watches are quartz watches, which run on a small button cell. It is a simple part, but leaving it too long can cause real damage.": "Günlük saatlerin çoğu, küçük bir düğme pille çalışan quartz saatlerdir. Basit bir parçadır ama çok uzun süre değiştirilmezse ciddi zarar verebilir.",
+    "How long does a battery last?": "Pil ne kadar dayanır?",
+    "A typical watch battery lasts between about one and a half and three years. Watches with extra functions such as backlights, alarms or chronographs use more power, and some low-drain models run for much longer.": "Ortalama bir saat pili yaklaşık bir buçuk ile üç yıl arasında dayanır. Arka ışık, alarm veya kronograf gibi ek işlevleri olan saatler daha fazla enerji harcar; bazı düşük tüketimli modeller ise çok daha uzun çalışır.",
+    "Warning signs": "Uyarı işaretleri",
+    "The watch runs slow, or stops and starts again.": "Saat yavaş çalışıyor ya da duruyor ve tekrar çalışıyor.",
+    "On many models the second hand starts to jump in steps of about four seconds. This is a built-in low-battery warning.": "Birçok modelde saniye ibresi yaklaşık dört saniyelik adımlarla atlamaya başlar. Bu, pilin zayıfladığını gösteren yerleşik bir uyarıdır.",
+    "A digital display looks faint, or the backlight is weak.": "Dijital ekran soluk görünüyor ya da arka ışık zayıf.",
+    "Do not wait until it dies": "Pilin bitmesini beklemeyin",
+    "A flat battery can leak and corrode the movement. Replace it soon after you see the warning signs, and do not leave a dead battery in a watch that you are not wearing.": "Bitmiş bir pil sızdırabilir ve mekanizmayı paslandırabilir. Uyarı işaretlerini gördükten sonra en kısa sürede değiştirin ve takmadığınız bir saatin içinde bitmiş pil bırakmayın.",
+    "Why the shop is a good place to do it": "Neden dükkânda değiştirmek iyi bir fikir",
+    "Changing the battery means opening the case. A careful change uses the correct cell type (the code is printed on the old battery), avoids scratching the case back and replaces or checks the gasket. If your watch is water resistant, it should be sealed and tested again afterwards.": "Pil değişimi kasanın açılması demektir. Özenli bir değişimde doğru pil tipi kullanılır (kodu eski pilin üzerinde yazar), kasa kapağı çizilmez ve conta değiştirilir veya kontrol edilir. Saatiniz su geçirmezse sonrasında yeniden kapatılmalı ve test edilmelidir.",
+    "When you are not sure whether the battery is the problem, ask us. Other causes, such as moisture or a worn movement, need a different repair.": "Sorunun pilden kaynaklanıp kaynaklanmadığından emin değilseniz bize sorun. Nem veya yıpranmış mekanizma gibi diğer nedenler farklı bir onarım gerektirir.",
+    "Most watches carry a water-resistance marking, but “water resistant” does not mean “waterproof”. The marking tells you how well the case was sealed when it was new. It is not a promise that the watch will survive every swim.": "Çoğu saatin üzerinde su geçirmezlik işareti bulunur, ancak “su geçirmez” ifadesi “su almaz” anlamına gelmez. İşaret, kasanın yeni olduğunda ne kadar iyi kapatıldığını gösterir. Saatin her yüzmeden sağ çıkacağının sözü değildir.",
+    "What the markings mean": "İşaretler ne anlama gelir",
+    "You will see 30 m, 50 m or 100 m, or the same values written as 3, 5 or 10 ATM (or bar). These are laboratory pressure ratings, not the depth you can dive to. As a general guide, 3 ATM copes with splashes and rain, 5 ATM with showers and brief swims, and 10 ATM with swimming and snorkelling. Always follow the guidance of your watch’s maker.": "30 m, 50 m veya 100 m, ya da aynı değerlerin 3, 5 veya 10 ATM (veya bar) olarak yazıldığını görürsünüz. Bunlar laboratuvar basınç değerleridir, dalabileceğiniz derinlik değildir. Genel olarak 3 ATM sıçrama ve yağmura, 5 ATM duş ve kısa yüzmelere, 10 ATM yüzme ve şnorkelle yüzmeye dayanır. Her zaman saatin üreticisinin önerilerine uyun.",
+    "How a watch is tested": "Saat nasıl test edilir",
+    "Dry test.": "Kuru test.",
+    "The watch is placed in a chamber and air pressure is applied. A sensor shows whether the case leaks.": "Saat bir odacığa yerleştirilir ve hava basıncı uygulanır. Bir sensör kasanın sızdırıp sızdırmadığını gösterir.",
+    "Wet test.": "Islak test.",
+    "The watch is placed under water and pressure is changed. Bubbles or moisture show where it leaks.": "Saat suyun altına konur ve basınç değiştirilir. Kabarcıklar veya nem, nereden sızdırdığını gösterir.",
+    "Why gaskets matter": "Contalar neden önemlidir",
+    "The rubber gaskets around the case back, crown and crystal harden and crack with age, sweat, soap and heat. A watch that was water resistant when new may not be after a few years.": "Kasa kapağı, kurma kolu ve camın etrafındaki lastik contalar; yaş, ter, sabun ve sıcaktan sertleşir ve çatlar. Yeni olduğunda su geçirmez olan bir saat birkaç yıl sonra olmayabilir.",
+    "When to test again": "Ne zaman yeniden test edilmeli",
+    "After the battery has been changed or the case has been opened.": "Pil değiştirildikten veya kasa açıldıktan sonra.",
+    "Once a year if you swim or shower with your watch.": "Saatinizle yüzüyor veya duş alıyorsanız yılda bir kez.",
+    "After a hard knock, or if you see fog under the crystal.": "Sert bir darbeden sonra ya da camın altında buğu görürseniz.",
+    "Always make sure the crown is pushed in or screwed down, and never press buttons under water unless your watch is designed for it. Hot water and steam are especially hard on gaskets.": "Kurma kolunun içeri itildiğinden veya vidalandığından her zaman emin olun; saatiniz buna uygun tasarlanmadıkça suyun altında düğmelere basmayın. Sıcak su ve buhar contalara özellikle zarar verir.",
     "Catalog": "Katalog",
     "Guide": "Rehber",
     "Contact": "İletişim",
@@ -463,17 +582,47 @@
   var EN_MAP = {};
   Object.keys(TR_MAP).forEach(function (k) { EN_MAP[TR_MAP[k]] = k; });
 
+
+  var MONTHS_EN = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  var MONTHS_TR = ["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"];
+  function translatePattern(trimmed, lang) {
+    var m;
+    if (lang === "tr") {
+      m = trimmed.match(/^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4})$/);
+      if (m) { return m[2] + " " + MONTHS_TR[MONTHS_EN.indexOf(m[1])] + " " + m[3]; }
+      m = trimmed.match(/^•\s*(\d+) min read$/);
+      if (m) { return "• " + m[1] + " dk okuma"; }
+    } else {
+      m = trimmed.match(/^(\d{1,2}) (Ocak|Şubat|Mart|Nisan|Mayıs|Haziran|Temmuz|Ağustos|Eylül|Ekim|Kasım|Aralık) (\d{4})$/);
+      if (m) { return MONTHS_EN[MONTHS_TR.indexOf(m[2])] + " " + parseInt(m[1], 10) + ", " + m[3]; }
+      m = trimmed.match(/^•\s*(\d+) dk okuma$/);
+      if (m) { return "• " + m[1] + " min read"; }
+    }
+    return null;
+  }
+
+  var DAYS_EN = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+  var DAYS_TR = ["Pazar","Pazartesi","Salı","Çarşamba","Perşembe","Cuma","Cumartesi"];
+  function swapDates(str, lang) {
+    var from = lang === "tr" ? DAYS_EN.concat(MONTHS_EN, ["tomorrow"]) : DAYS_TR.concat(MONTHS_TR, ["yarın"]);
+    var to = lang === "tr" ? DAYS_TR.concat(MONTHS_TR, ["yarın"]) : DAYS_EN.concat(MONTHS_EN, ["tomorrow"]);
+    from.forEach(function (w, i) { str = str.replace(new RegExp("(^|[^A-Za-z\u00C0-\u017F])" + w + "(?![A-Za-z\u00C0-\u017F])", "g"), function (m, pre) { return pre + to[i]; }); });
+    return str;
+  }
+
   function translateText(text, lang) {
     var trimmed = text.trim();
     if (!trimmed) { return text; }
     var map = lang === "tr" ? TR_MAP : EN_MAP;
     if (map[trimmed]) { return text.replace(trimmed, map[trimmed]); }
+    var pat = translatePattern(trimmed, lang);
+    if (pat) { return text.replace(trimmed, pat); }
     if (lang === "tr") {
       if (trimmed.indexOf("We’re Open Now") === 0 || trimmed.indexOf("We're Open Now") === 0) {
         return trimmed.replace(/We[’']re Open Now/, "Şu An Açığız").replace("Closes:", "Kapanış:");
       }
       if (trimmed.indexOf("Closed") === 0) {
-        return trimmed.replace("Closed", "Kapalı").replace("Opens:", "Açılış:").replace("Reopens:", "Yeniden Açılış:");
+        return swapDates(trimmed.replace("Closed", "Kapalı").replace("Opens:", "Açılış:").replace("Reopens:", "Yeniden Açılış:"), "tr");
       }
       var mEn = trimmed.match(/^Showing (\d+) of (\d+) products$/);
       if (mEn) { return mEn[2] + " üründen " + mEn[1] + " tanesi gösteriliyor"; }
@@ -482,7 +631,7 @@
         return trimmed.replace("Şu An Açığız", "We’re Open Now").replace("Kapanış:", "Closes:");
       }
       if (trimmed.indexOf("Kapalı") === 0) {
-        return trimmed.replace("Kapalı", "Closed").replace("Yeniden Açılış:", "Reopens:").replace("Açılış:", "Opens:");
+        return swapDates(trimmed.replace("Kapalı", "Closed").replace("Yeniden Açılış:", "Reopens:").replace("Açılış:", "Opens:"), "en");
       }
       var mTr = trimmed.match(/^(\d+) üründen (\d+) tanesi gösteriliyor$/);
       if (mTr) { return "Showing " + mTr[2] + " of " + mTr[1] + " products"; }
