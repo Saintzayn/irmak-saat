@@ -80,3 +80,5 @@ Add `?now=YYYY-MM-DDTHH:MM` to any page address to simulate a date and time in t
     js/catalog.js  filters, sub-filters, Show More      js/home.js  home and guide lists
     js/admin.js    admin demo panel
     data/*.json    shop, working hours, announcements, products, posts
+
+<!-- yayin tetikleme: 2026-12-13 -->
