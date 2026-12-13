@@ -48,7 +48,9 @@
     if (!header || !oldNav) { return; }
 
     var current = pageKey();
-    var links = Array.prototype.slice.call(oldNav.querySelectorAll("a"));
+    var links = Array.prototype.slice.call(oldNav.querySelectorAll("a")).filter(function (a) {
+      return !/admin\.html/.test(a.getAttribute("href") || ""); // the dial only has four places
+    });
     var homeLink = document.createElement("a");
     homeLink.setAttribute("href", (document.documentElement.getAttribute("data-base") || "") + "index.html");
     homeLink.textContent = "Home";

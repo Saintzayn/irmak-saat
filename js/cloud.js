@@ -127,6 +127,10 @@
         if (!res.ok) { throw authError(res, json); }
         return json;
       });
+    }, function () {
+      var err = new Error("Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edin; reklam engelleyici, VPN veya okul/iş ağı Google bağlantılarını engelliyor olabilir.");
+      err.code = "NETWORK";
+      throw err;
     });
   }
 
