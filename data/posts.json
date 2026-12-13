@@ -8,7 +8,7 @@
     "summary": "What happens inside your watch during a service, why it matters and how to tell when it is due.",
     "metaDescription": "Learn how an automatic watch is serviced: inspection, cleaning, lubrication, regulation and water-resistance testing, and when it is due.",
     "url": "guide/automatic-watch-servicing.html",
-    "image": "assets/img/guide/automatic-servicing.svg"
+    "image": "assets/img/guide/automatic-servicing.svg?v=3"
   },
   {
     "id": "p2",
@@ -19,7 +19,7 @@
     "summary": "Water resistant is not waterproof. See what the ratings mean and how a watch is tested.",
     "metaDescription": "What does a watch water-resistance test involve, what do 3 ATM, 5 ATM and 10 ATM mean, and when should you test your watch again?",
     "url": "guide/water-resistance-test.html",
-    "image": "assets/img/guide/water-resistance.svg"
+    "image": "assets/img/guide/water-resistance.svg?v=3"
   },
   {
     "id": "p3",
@@ -30,7 +30,7 @@
     "summary": "Lug width, material and fit: the three things to check before you buy a new strap.",
     "metaDescription": "How to choose a watch strap: measure lug width, compare leather, silicone, steel and nylon, and check the length for your wrist.",
     "url": "guide/choosing-a-watch-strap.html",
-    "image": "assets/img/guide/choosing-strap.svg"
+    "image": "assets/img/guide/choosing-strap.svg?v=3"
   },
   {
     "id": "p4",
@@ -41,7 +41,7 @@
     "summary": "Typical battery life, the warning signs and why you should not wait until the watch stops.",
     "metaDescription": "When to replace a quartz watch battery: typical lifespan, warning signs and why a dead battery should not be left in the watch.",
     "url": "guide/watch-battery-replacement.html",
-    "image": "assets/img/guide/battery-replacement.svg"
+    "image": "assets/img/guide/battery-replacement.svg?v=3"
   },
   {
     "id": "p5",
@@ -52,6 +52,6 @@
     "summary": "Two ways of keeping time: how they work, how accurate they are and which one suits you.",
     "metaDescription": "Mechanical or quartz watch? Compare how they work, accuracy, upkeep and price to choose the right type for you.",
     "url": "guide/mechanical-vs-quartz.html",
-    "image": "assets/img/guide/mechanical-vs-quartz.svg"
+    "image": "assets/img/guide/mechanical-vs-quartz.svg?v=3"
   }
 ]
