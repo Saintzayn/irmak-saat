@@ -150,17 +150,33 @@
   }
 
   /* ---------------------------------------------------------- announcement / shop forms */
+  function istanbulToday() {
+    try { return new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Istanbul" }).format(new Date()); }
+    catch (e) { return new Date().toISOString().slice(0, 10); }
+  }
+  function addDaysIso(iso, n) {
+    var d = new Date(iso + "T12:00:00Z");
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  }
+  /* Empty dates used to make the announcement silently disappear. Now they default to
+     "from today, for 7 days" and the form shows the dates that were used. */
+  function fillAnnouncementDates() {
+    var startEl = document.getElementById("ann-start");
+    var endEl = document.getElementById("ann-end");
+    if (!startEl.value) { startEl.value = istanbulToday(); }
+    if (!endEl.value || endEl.value < startEl.value) { endEl.value = addDaysIso(startEl.value, 7); }
+  }
   function readAnnouncementsFromForm() {
     if (!document.getElementById("ann-enabled").checked) { return []; }
     var msg = document.getElementById("ann-msg").value.trim();
-    var start = document.getElementById("ann-start").value;
-    var end = document.getElementById("ann-end").value;
-    if (!msg || !start || !end) { return []; }
+    if (!msg) { return []; }
+    fillAnnouncementDates();
     return [{
       id: "ann-admin",
       message: msg,
-      startDate: start,
-      endDate: end,
+      startDate: document.getElementById("ann-start").value,
+      endDate: document.getElementById("ann-end").value,
       closesShop: document.getElementById("ann-closes").checked
     }];
   }
@@ -333,6 +349,10 @@
       if (el) { el.disabled = busy; }
     });
   }
+  document.getElementById("ann-enabled").addEventListener("change", function () {
+    if (this.checked) { fillAnnouncementDates(); }
+  });
+
   function reloadSoon(ms) { window.setTimeout(function () { window.location.reload(); }, ms); }
   function fail(err) {
     setBusy(false);
@@ -346,6 +366,10 @@
   }
 
   function saveAll() {
+    if (document.getElementById("ann-enabled").checked && !document.getElementById("ann-msg").value.trim()) {
+      say("Duyuru bandı açık ama duyuru metni boş. Metni yazın ya da bandı kapatın.", false);
+      return;
+    }
     var cfg = {
       quickMode: document.getElementById("quick-mode").value,
       quickMessage: document.getElementById("quick-msg").value.trim(),
@@ -414,7 +438,8 @@
     document.getElementById("quick-mode").value = remote.quickMode || "auto";
     document.getElementById("quick-msg").value = remote.quickMessage || "";
 
-    var anns = window.Irmak.rawAnnouncements || [];
+    // Only an announcement the owner saved is loaded into the form; the sample in data/announcements.json is not.
+    var anns = Array.isArray(remote.announcements) ? remote.announcements : [];
     if (anns.length > 0) {
       document.getElementById("ann-enabled").checked = true;
       document.getElementById("ann-msg").value = anns[0].message || "";
